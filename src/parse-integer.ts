@@ -5,5 +5,10 @@ export function parseIntegerOrThrow(input: string): number {
     throw new Error(`Value is not integer: '${input}'`);
   }
 
-  return Number.parseInt(input, 10);
+  const result = Number.parseInt(input, 10);
+  if (!Number.isSafeInteger(result)) {
+    throw new Error("'input' must parse to a safe integer");
+  }
+
+  return result;
 }

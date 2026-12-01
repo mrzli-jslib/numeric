@@ -6,8 +6,8 @@ export function parseFloatOrThrow(input: string): number {
   }
 
   const result = Number.parseFloat(input);
-  if (Number.isNaN(result)) {
-    throw new TypeError(`Value is not a valid number: '${input}'`);
+  if (!Number.isFinite(result)) {
+    throw new Error("'input' must parse to a finite number");
   }
 
   return result;

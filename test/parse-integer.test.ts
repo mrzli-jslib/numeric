@@ -98,6 +98,12 @@ describe('parse-integer', () => {
           ),
         ).toThrow('Value is not integer');
       });
+
+      it('throws for an integer too large to be exact', () => {
+        expect(() => parseIntegerOrThrow('99999999999999999999')).toThrow(
+          "'input' must parse to a safe integer",
+        );
+      });
     });
   });
 });

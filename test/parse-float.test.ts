@@ -119,6 +119,12 @@ describe('parse-float', () => {
           ),
         ).toThrow('Value is not a valid number');
       });
+
+      it('throws for a number too large to be finite', () => {
+        expect(() => parseFloatOrThrow('1'.repeat(400))).toThrow(
+          "'input' must parse to a finite number",
+        );
+      });
     });
   });
 });
