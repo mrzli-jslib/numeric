@@ -85,6 +85,11 @@ describe('clamp', () => {
         expected: "'min' must be less than or equal to 'max', got 10 and 0",
       },
       {
+        description: 'throws when value is NaN',
+        input: { value: Number.NaN, min: 0, max: 10 },
+        expected: "'value' must not be NaN, got NaN",
+      },
+      {
         description: 'throws when min is NaN',
         input: { value: 5, min: Number.NaN, max: 10 },
         expected: "'min' must not be NaN, got NaN",

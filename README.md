@@ -21,7 +21,7 @@ Every function throws an `Error` for invalid input. The message names the parame
 
 Clamps `value` to the range from `min` to `max`. Both bounds are inclusive, so a value equal to a bound is returned unchanged.
 
-Throws if `min` or `max` is `NaN`, or if `min` is greater than `max`.
+Throws if `value`, `min` or `max` is `NaN`, or if `min` is greater than `max`.
 
 ```ts
 const output = clamp(15, 10, 12);

@@ -1,6 +1,10 @@
 import { formatValue } from './format-value';
 
 export function clamp(value: number, min: number, max: number): number {
+  if (Number.isNaN(value)) {
+    throw new Error(`'value' must not be NaN, got ${formatValue(value)}`);
+  }
+
   if (Number.isNaN(min)) {
     throw new Error(`'min' must not be NaN, got ${formatValue(min)}`);
   }
