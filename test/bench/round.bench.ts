@@ -9,11 +9,11 @@ const roundLocal = round;
 describe('round', () => {
   describe('round()', () => {
     test('a decimal value to two places', async ({ bench }) => {
-      const input = { value: 1234.56789, precision: 2, multiplier: 100 };
+      const input = { value: 1234.56789, precision: 2 };
       await bench.compare(
         bench('round', () => roundLocal(input.value, input.precision)),
         bench('Math.round(value * 100) / 100', () =>
-          Math.round(input.value * input.multiplier) / input.multiplier),
+          Math.round(input.value * 10 ** input.precision) / 10 ** input.precision),
         BENCH_OPTIONS,
       );
     });

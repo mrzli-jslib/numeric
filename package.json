@@ -33,7 +33,7 @@
     "check": "bun run fmt:check && bun run lint",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "test:bench": "vitest bench",
+    "test:bench": "vitest bench --reporter=default",
     "verify": "bun run typecheck && bun run check && bun run test && bun run build",
     "prepare": "bun run build"
   },
