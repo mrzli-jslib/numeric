@@ -3,7 +3,7 @@ import { formatValue } from './format-value';
 // `padStart` throws a `RangeError` for huge lengths, so a cap gives a clear error.
 const MAX_MIN_LENGTH = 1000;
 
-export function padNonNegativeIntegerWithZeros(value: number, minLength: number): string {
+export function zeroPad(value: number, minLength: number): string {
   if (!Number.isSafeInteger(value) || value < 0) {
     throw new Error(`'value' must be a non-negative safe integer, got ${formatValue(value)}`);
   }

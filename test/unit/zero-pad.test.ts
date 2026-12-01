@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { padNonNegativeIntegerWithZeros } from '../../src/pad';
+import { zeroPad } from '../../src/zero-pad';
 
 interface PadInput {
   readonly value: number;
@@ -10,8 +10,8 @@ interface PadInput {
 const VALUE_MESSAGE = "'value' must be a non-negative safe integer, got";
 const MIN_LENGTH_MESSAGE = "'minLength' must be an integer from 1 to 1000, got";
 
-describe('pad', () => {
-  describe('padNonNegativeIntegerWithZeros()', () => {
+describe('zero-pad', () => {
+  describe('zeroPad()', () => {
     describe('valid', () => {
       interface Example {
         readonly description: string;
@@ -71,7 +71,7 @@ describe('pad', () => {
         const { description } = example;
         it(description, () => {
           const { value, minLength } = example.input;
-          const actual = padNonNegativeIntegerWithZeros(value, minLength);
+          const actual = zeroPad(value, minLength);
           expect(actual).toBe(example.expected);
         });
       }
@@ -152,7 +152,7 @@ describe('pad', () => {
         it(description, () => {
           const { value, minLength } = example.input;
           const call = () => {
-            padNonNegativeIntegerWithZeros(value, minLength);
+            zeroPad(value, minLength);
           };
           expect(call).toThrow(new Error(example.expected));
         });
