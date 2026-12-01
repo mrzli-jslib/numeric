@@ -8,7 +8,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],
-      reporter: ['text'],
+      exclude: ['src/index.ts'],
+      reporter: [['text', { skipFull: false }]],
     },
   },
 });
