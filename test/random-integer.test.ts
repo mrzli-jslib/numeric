@@ -21,18 +21,6 @@ describe('random-integer', () => {
     });
 
     describe('valid', () => {
-      it('returns min when the random value is 0', () => {
-        stubRandom(0);
-        const actual = randomInteger(10, 20);
-        expect(actual).toBe(10);
-      });
-
-      it('returns max when the random value is just below 1', () => {
-        stubRandom(LARGEST_RANDOM);
-        const actual = randomInteger(10, 20);
-        expect(actual).toBe(20);
-      });
-
       interface Example {
         readonly description: string;
         readonly input: {
@@ -43,6 +31,16 @@ describe('random-integer', () => {
       }
 
       const EXAMPLES: readonly Example[] = [
+        {
+          description: 'returns min when the random value is 0',
+          input: { bounds: { min: 10, max: 20 }, random: 0 },
+          expected: 10,
+        },
+        {
+          description: 'returns max when the random value is just below 1',
+          input: { bounds: { min: 10, max: 20 }, random: LARGEST_RANDOM },
+          expected: 20,
+        },
         {
           description: 'returns the middle of the range for 0.5',
           input: { bounds: { min: 10, max: 20 }, random: 0.5 },
