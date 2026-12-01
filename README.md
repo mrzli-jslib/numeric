@@ -1,6 +1,21 @@
 # Numeric
 
-Number utility functions.
+Number utility functions: clamping, rounding, zero padding, strict parsing of numbers and random integers.
+
+## Install
+
+```sh
+npm install @mrzli-jslib/numeric
+```
+
+## Usage
+
+```ts
+import { clamp, round } from '@mrzli-jslib/numeric';
+
+console.log(clamp(round(15.678, 1), 10, 12));
+// 12
+```
 
 ## API
 
@@ -68,14 +83,14 @@ console.log(output);
 
 #### `randomInteger`
 
-Returns a random integer in the `[min, max>` range. In other words, the `min` value is inclusive, and the `max` value is exclusive.
+Returns a random integer in the `[min, max]` range. Both the `min` and the `max` values are inclusive.
 
-For example, `randomInteger(10, 20)` will return a random integer between `10` and `19` inclusive, it will never return `20`.
+For example, `randomInteger(10, 20)` returns a random integer between `10` and `20` inclusive.
 
 ```ts
 const output = randomInteger(10, 20);
 console.log(output);
-// 15 (for example, but could be any integer between 10 and 19 inclusive)
+// 15 (for example, but could be any integer between 10 and 20 inclusive)
 ```
 
 #### `round`
@@ -95,3 +110,7 @@ const output = round(15.123456);
 console.log(output);
 // 15
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
