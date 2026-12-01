@@ -13,9 +13,11 @@ console.log(clamp(round(15.678, 1), 10, 12));
 
 ## API
 
-#### `clamp`
+### `clamp`
 
-Clamps the `value` number to the specified range.
+Clamps `value` to the range from `min` to `max`. Both bounds are inclusive, so a value equal to a bound is returned unchanged.
+
+Throws if `min` or `max` is `NaN`, or if `min` is greater than `max`.
 
 ```ts
 const output = clamp(15, 10, 12);
@@ -23,11 +25,11 @@ console.log(output);
 // 12
 ```
 
-#### `parseFloatOrThrow`
+### `parseFloatOrThrow`
 
-Parses a string to a float, or throws an error if the input is of invalid type or format.
+Parses a string to a number.
 
-The parsed string must match `^-?\d+(?:\.\d+)?$` regex to be considered valid.
+Throws if the input is not a string, if it does not match the regex `^-?\d+(?:\.\d+)?$`, or if the number it holds is too large to be finite.
 
 ```ts
 const output = parseFloatOrThrow('15.123456');
@@ -43,13 +45,14 @@ parseFloatOrThrow('15.'); // throws
 parseFloatOrThrow('+15'); // throws
 parseFloatOrThrow('.12'); // throws
 parseFloatOrThrow('5e2'); // throws
+parseFloatOrThrow('1'.repeat(400)); // throws
 ```
 
-#### `parseIntegerOrThrow`
+### `parseIntegerOrThrow`
 
-Parses a string to an integer, or throws an error if the input is of invalid type or format.
+Parses a string to an integer.
 
-The parsed string must match `^-?\d+$` regex to be considered valid.
+Throws if the input is not a string, if it does not match the regex `^-?\d+$`, or if the integer it holds is not a safe integer, so it could not be represented exactly. Safe integers are those from `Number.MIN_SAFE_INTEGER` to `Number.MAX_SAFE_INTEGER`.
 
 ```ts
 const output = parseIntegerOrThrow('15');
@@ -63,13 +66,14 @@ Here are some examples of invalid inputs:
 parseIntegerOrThrow('a'); // throws
 parseIntegerOrThrow('15.2'); // throws
 parseIntegerOrThrow('+15'); // throws
+parseIntegerOrThrow('99999999999999999999'); // throws
 ```
 
-#### `padNonNegativeIntegerWithZeros`
+### `padNonNegativeIntegerWithZeros`
 
 Pads a non-negative integer with zeros on the left, to at least `minLength` characters. A value with more digits is returned unpadded.
 
-Throws if the value is not a non-negative integer, or if the length is not a positive integer.
+Throws if `value` is not a non-negative safe integer, or if `minLength` is not a positive safe integer.
 
 ```ts
 const output = padNonNegativeIntegerWithZeros(15, 5);
@@ -77,11 +81,13 @@ console.log(output);
 // '00015'
 ```
 
-#### `randomInteger`
+### `randomInteger`
 
 Returns a random integer in the `[min, max]` range. Both the `min` and the `max` values are inclusive.
 
 For example, `randomInteger(10, 20)` returns a random integer between `10` and `20` inclusive.
+
+Throws if `min` or `max` is not a safe integer, or if `min` is greater than `max`.
 
 ```ts
 const output = randomInteger(10, 20);
@@ -89,7 +95,7 @@ console.log(output);
 // 15 (for example, but could be any integer between 10 and 20 inclusive)
 ```
 
-#### `round`
+### `round`
 
 Rounds the `value` number to the specified number of decimal places.
 
@@ -122,7 +128,7 @@ round(-2.5); // -2
 round(0.125, 2); // 0.13
 ```
 
-The result has the usual floating-point limits: `round(1.005, 2)` is `1`, because `1.005` is stored as a number slightly below it.
+Floating-point limits apply. For example, `round(1.005, 2)` is `1`, because `1.005` is stored as a number slightly below it.
 
 A value too large to scale to the `precision` has no digits to round, and is returned unchanged.
 
