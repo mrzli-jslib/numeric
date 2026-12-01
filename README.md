@@ -73,7 +73,9 @@ parseIntegerOrThrow('+15'); // throws
 
 #### `padNonNegativeIntWithZeroes`
 
-Pads a non-negative integer with zeroes to the left, to the specified length.
+Pads a non-negative integer with zeroes to the left, to the specified length. A value longer than the length is returned unpadded.
+
+Throws if the value is not a non-negative integer, or if the length is not a positive integer.
 
 ```ts
 const output = padNonNegativeIntWithZeroes(15, 5);

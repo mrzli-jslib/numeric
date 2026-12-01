@@ -24,15 +24,12 @@ its API.
 
 ## Checks
 
+- `bun run build` builds the package.
 - `git diff --check` for every change.
 - `bun run fmt:check` too for a docs-only change.
 - `bun run preflight` for anything else.
 
 ## Notes
 
-- `parseFloatOrThrow` accepts only strings that match `^-?\d+(?:\.\d+)?$`, and
-  `parseIntegerOrThrow` only strings that match `^-?\d+$`. Both throw on
-  anything else, including a leading `+`, exponents, and surrounding
-  whitespace.
-- `padNonNegativeIntWithZeroes` throws unless the value is a non-negative
-  integer and the length is a positive integer.
+- The parse functions stay strict. Do not loosen their regexes, which the
+  README documents.
