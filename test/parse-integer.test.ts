@@ -94,9 +94,9 @@ describe('parse-integer', () => {
         expect(() =>
           parseIntegerOrThrow(
             // @ts-expect-error a JavaScript caller can pass a value that is not a string
-            {},
+            5,
           ),
-        ).toThrow('Value is not integer');
+        ).toThrow("'input' must be a string");
       });
 
       it('throws for an integer too large to be exact', () => {

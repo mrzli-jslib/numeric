@@ -115,9 +115,9 @@ describe('parse-float', () => {
         expect(() =>
           parseFloatOrThrow(
             // @ts-expect-error a JavaScript caller can pass a value that is not a string
-            {},
+            5,
           ),
-        ).toThrow('Value is not a valid number');
+        ).toThrow("'input' must be a string");
       });
 
       it('throws for a number too large to be finite', () => {
