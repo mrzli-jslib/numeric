@@ -8,11 +8,12 @@ const randomIntegerLocal = randomInteger;
 describe('random-integer', () => {
   describe('randomInteger()', () => {
     test('a die roll', async ({ bench }) => {
+      const input = { min: 1, max: 6 };
       await bench.compare(
-        bench('randomInteger', () => randomIntegerLocal(1, 6)),
+        bench('randomInteger', () => randomIntegerLocal(input.min, input.max)),
         // The baseline reads the same randomness the library does.
-        // oxlint-disable-next-line no-restricted-properties
-        bench('bare formula', () => Math.floor(Math.random() * (6 - 1 + 1)) + 1),
+        bench('bare formula', () =>
+          Math.floor(Math.random() * (input.max - input.min + 1)) + input.min),
       );
     });
   });

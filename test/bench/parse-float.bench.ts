@@ -8,9 +8,10 @@ const parseFloatOrThrowLocal = parseFloatOrThrow;
 describe('parse-float', () => {
   describe('parseFloatOrThrow()', () => {
     test('a decimal string', async ({ bench }) => {
+      const input = { text: '-1234.5678' };
       await bench.compare(
-        bench('parseFloatOrThrow', () => parseFloatOrThrowLocal('-1234.5678')),
-        bench('Number.parseFloat', () => Number.parseFloat('-1234.5678')),
+        bench('parseFloatOrThrow', () => parseFloatOrThrowLocal(input.text)),
+        bench('Number.parseFloat', () => Number.parseFloat(input.text)),
       );
     });
   });

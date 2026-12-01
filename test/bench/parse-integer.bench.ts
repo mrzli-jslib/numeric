@@ -8,9 +8,10 @@ const parseIntegerOrThrowLocal = parseIntegerOrThrow;
 describe('parse-integer', () => {
   describe('parseIntegerOrThrow()', () => {
     test('an integer string', async ({ bench }) => {
+      const input = { text: '-123456' };
       await bench.compare(
-        bench('parseIntegerOrThrow', () => parseIntegerOrThrowLocal('-123456')),
-        bench('Number.parseInt', () => Number.parseInt('-123456', 10)),
+        bench('parseIntegerOrThrow', () => parseIntegerOrThrowLocal(input.text)),
+        bench('Number.parseInt', () => Number.parseInt(input.text, 10)),
       );
     });
   });

@@ -8,9 +8,11 @@ const padNonNegativeIntegerWithZerosLocal = padNonNegativeIntegerWithZeros;
 describe('pad', () => {
   describe('padNonNegativeIntegerWithZeros()', () => {
     test('a short integer padded to six digits', async ({ bench }) => {
+      const input = { value: 42, minLength: 6 };
       await bench.compare(
-        bench('padNonNegativeIntegerWithZeros', () => padNonNegativeIntegerWithZerosLocal(42, 6)),
-        bench('String(value).padStart()', () => String(42).padStart(6, '0')),
+        bench('padNonNegativeIntegerWithZeros', () =>
+          padNonNegativeIntegerWithZerosLocal(input.value, input.minLength)),
+        bench('String(value).padStart()', () => String(input.value).padStart(input.minLength, '0')),
       );
     });
   });
