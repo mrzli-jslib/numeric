@@ -23,6 +23,31 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
   exists only for tests. Make it testable by passing in what it uses, such as
   a random number source.
 
+## Scripts
+
+- `test` runs the unit tests and is the only kind that `verify` runs. A kind
+  that runs separately gets one script, `test:<kind>`, named after its
+  folder, such as `test:bench` for `test/bench/`. There are no scripts for
+  combinations of kinds.
+
+## Benchmarks
+
+- Benchmarks use Vitest's benchmark mode: the `bench` fixture from the test
+  context, with `bench.compare()`, in files named `*.bench.ts`. They are in
+  `test/bench/`, in the same folders as in `src/`: `src/parse-float.ts` is
+  benchmarked in `test/bench/parse-float.bench.ts`.
+- The `test:bench` script, `vitest bench`, runs them on demand. They have no
+  thresholds and are not part of `verify`. Only a library with benchmarks has
+  the script.
+- Every exported function gets a benchmark with typical inputs, in one
+  `describe('functionName()')` under a `describe` named after the source
+  file, as in tests.
+- Where a plain built-in does the same work without the checks, add it as a
+  comparison in the same `bench.compare()`, so the table shows the cost of
+  the checks, such as `Math.round(value * 100) / 100` against `round`.
+- Keep Vitest's defaults for the time budget and iterations unless a
+  benchmark needs more resolution.
+
 ## What a test covers
 
 - Every exported function and type gets tests, and so does meaningful logic
