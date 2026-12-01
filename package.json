@@ -1,7 +1,7 @@
 {
   "name": "@mrzli-jslib/numeric",
   "version": "0.0.0",
-  "description": "Number-related utility functions.",
+  "description": "Strict number parsing, rounding, clamping and other number helpers.",
   "homepage": "https://github.com/mrzli-jslib/numeric#readme",
   "bugs": {
     "url": "https://github.com/mrzli-jslib/numeric/issues"
