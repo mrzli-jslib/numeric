@@ -102,7 +102,8 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
 - Write tests for different scenarios as individually named tests, without
   asking. Never force materially different scenarios into a table.
 - When a function has both outcomes, group its tests in `describe('valid')`
-  and `describe('throws')`.
+  and `describe('throws')`. A function that returns `undefined` for invalid
+  input groups its tests as `valid` and `invalid`.
 - Write the action as `const actual = fn(...)` and then check `actual`. For
   an error, write `const call = () => { fn(...); };` and then compare the
   exact message with `expect(call).toThrow(new Error(message))`.
