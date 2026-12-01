@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { padNonNegativeIntegerWithZeros } from '../src/pad';
+import { padNonNegativeIntegerWithZeros } from '../../src/pad';
 
 interface PadInput {
   readonly value: number;

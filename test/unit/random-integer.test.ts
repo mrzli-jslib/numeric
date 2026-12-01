@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { randomInteger } from '../src/random-integer';
+import { randomInteger } from '../../src/random-integer';
 
 // The largest number below 1 that Math.random can return.
 const LARGEST_RANDOM = 1 - 2 ** -53;

@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseIntegerOrThrow } from '../src/parse-integer';
+import { parseFloatOrThrow } from '../../src/parse-float';
 
-const FORMAT_MESSAGE = "'input' must be an integer";
-const SAFE_INTEGER_MESSAGE = "'input' must parse to a safe integer";
+const FORMAT_MESSAGE = "'input' must be a decimal number";
 
-describe('parse-integer', () => {
-  describe('parseIntegerOrThrow()', () => {
+describe('parse-float', () => {
+  describe('parseFloatOrThrow()', () => {
     describe('valid', () => {
       interface Example {
         readonly description: string;
@@ -20,23 +19,21 @@ describe('parse-integer', () => {
         { description: 'parses a one-digit integer', input: '5', expected: 5 },
         { description: 'parses a two-digit integer', input: '55', expected: 55 },
         { description: 'parses a negative integer', input: '-55', expected: -55 },
+        { description: 'parses a zero fraction', input: '1.0', expected: 1 },
+        { description: 'parses a fraction', input: '1.01', expected: 1.01 },
+        { description: 'parses a negative fraction', input: '-1.2', expected: -1.2 },
         { description: 'parses a leading zero', input: '007', expected: 7 },
         {
-          description: 'parses the largest safe integer',
-          input: '9007199254740991',
-          expected: Number.MAX_SAFE_INTEGER,
-        },
-        {
-          description: 'parses the smallest safe integer',
-          input: '-9007199254740991',
-          expected: Number.MIN_SAFE_INTEGER,
+          description: 'parses a very large number',
+          input: `1${'0'.repeat(308)}`,
+          expected: 1e308,
         },
       ];
 
       for (const example of EXAMPLES) {
         const { description } = example;
         it(description, () => {
-          const actual = parseIntegerOrThrow(example.input);
+          const actual = parseFloatOrThrow(example.input);
           expect(actual).toBe(example.expected);
         });
       }
@@ -79,18 +76,18 @@ describe('parse-integer', () => {
         },
         {
           description: 'throws for a trailing point',
-          input: '11.',
-          expected: `${FORMAT_MESSAGE}, got "11."`,
+          input: '1.',
+          expected: `${FORMAT_MESSAGE}, got "1."`,
         },
         {
-          description: 'throws for a zero fraction',
-          input: '11.0',
-          expected: `${FORMAT_MESSAGE}, got "11.0"`,
+          description: 'throws for a negative number with a trailing point',
+          input: '-1.',
+          expected: `${FORMAT_MESSAGE}, got "-1."`,
         },
         {
-          description: 'throws for a fraction',
-          input: '11.1',
-          expected: `${FORMAT_MESSAGE}, got "11.1"`,
+          description: 'throws for a leading point',
+          input: '.12',
+          expected: `${FORMAT_MESSAGE}, got ".12"`,
         },
         {
           description: 'throws for exponent notation',
@@ -98,19 +95,19 @@ describe('parse-integer', () => {
           expected: `${FORMAT_MESSAGE}, got "1e5"`,
         },
         {
-          description: 'throws for an integer above the largest safe integer',
-          input: '9007199254740992',
-          expected: `${SAFE_INTEGER_MESSAGE}, got "9007199254740992"`,
+          description: 'throws for a decimal comma',
+          input: '1,2',
+          expected: `${FORMAT_MESSAGE}, got "1,2"`,
         },
         {
-          description: 'throws for an integer below the smallest safe integer',
-          input: '-9007199254740992',
-          expected: `${SAFE_INTEGER_MESSAGE}, got "-9007199254740992"`,
+          description: 'throws for two points',
+          input: '1.2.3',
+          expected: `${FORMAT_MESSAGE}, got "1.2.3"`,
         },
         {
-          description: 'throws for an integer too large to be exact',
-          input: '99999999999999999999',
-          expected: `${SAFE_INTEGER_MESSAGE}, got "99999999999999999999"`,
+          description: 'throws for a number too large to be finite',
+          input: '1'.repeat(400),
+          expected: `'input' must parse to a finite number, got "${'1'.repeat(49)}…`,
         },
       ];
 
@@ -118,7 +115,7 @@ describe('parse-integer', () => {
         const { description } = example;
         it(description, () => {
           const call = () => {
-            parseIntegerOrThrow(example.input);
+            parseFloatOrThrow(example.input);
           };
           expect(call).toThrow(new Error(example.expected));
         });
@@ -152,7 +149,7 @@ describe('parse-integer', () => {
         const { description } = example;
         it(description, () => {
           const call = () => {
-            parseIntegerOrThrow(
+            parseFloatOrThrow(
               // @ts-expect-error a JavaScript caller can pass a value that is not a string
               example.input,
             );

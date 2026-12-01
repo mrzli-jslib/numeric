@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { round } from '../src/round';
+import { round } from '../../src/round';
 
 const PRECISION_MESSAGE = "'precision' must be an integer from -308 to 308, got";
 

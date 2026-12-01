@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { clamp } from '../src/clamp';
+import { clamp } from '../../src/clamp';
 
 interface ClampInput {
   readonly value: number;
