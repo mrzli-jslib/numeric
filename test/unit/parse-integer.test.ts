@@ -6,13 +6,13 @@ const FORMAT_MESSAGE = "'input' must be an integer";
 const SAFE_INTEGER_MESSAGE = "'input' must parse to a safe integer";
 
 describe('parse-integer', () => {
-  interface Example {
+  interface ValidExample {
     readonly description: string;
     readonly input: string;
     readonly expected: number;
   }
 
-  const EXAMPLES: readonly Example[] = [
+  const VALID_EXAMPLES: readonly ValidExample[] = [
     { description: 'parses zero', input: '0', expected: 0 },
     { description: 'parses negative zero', input: '-0', expected: -0 },
     { description: 'parses a one-digit integer', input: '5', expected: 5 },
@@ -138,7 +138,7 @@ describe('parse-integer', () => {
 
   describe('parseIntegerOrThrow()', () => {
     describe('valid', () => {
-      for (const example of EXAMPLES) {
+      for (const example of VALID_EXAMPLES) {
         const { description } = example;
         it(description, () => {
           const actual = parseIntegerOrThrow(example.input);
@@ -175,7 +175,7 @@ describe('parse-integer', () => {
 
   describe('parseIntegerOrUndefined()', () => {
     describe('valid', () => {
-      for (const example of EXAMPLES) {
+      for (const example of VALID_EXAMPLES) {
         const { description } = example;
         it(description, () => {
           const actual = parseIntegerOrUndefined(example.input);

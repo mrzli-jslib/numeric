@@ -5,13 +5,13 @@ import { parseFloatOrThrow, parseFloatOrUndefined } from '../../src/parse-float'
 const FORMAT_MESSAGE = "'input' must be a decimal number";
 
 describe('parse-float', () => {
-  interface Example {
+  interface ValidExample {
     readonly description: string;
     readonly input: string;
     readonly expected: number;
   }
 
-  const EXAMPLES: readonly Example[] = [
+  const VALID_EXAMPLES: readonly ValidExample[] = [
     { description: 'parses zero', input: '0', expected: 0 },
     { description: 'parses negative zero', input: '-0', expected: -0 },
     { description: 'parses a one-digit integer', input: '5', expected: 5 },
@@ -83,6 +83,16 @@ describe('parse-float', () => {
       expected: `${FORMAT_MESSAGE}, got ".12"`,
     },
     {
+      description: 'rejects a leading point before one digit',
+      input: '.5',
+      expected: `${FORMAT_MESSAGE}, got ".5"`,
+    },
+    {
+      description: 'rejects a trailing point after one digit',
+      input: '5.',
+      expected: `${FORMAT_MESSAGE}, got "5."`,
+    },
+    {
       description: 'rejects exponent notation',
       input: '1e5',
       expected: `${FORMAT_MESSAGE}, got "1e5"`,
@@ -130,7 +140,7 @@ describe('parse-float', () => {
 
   describe('parseFloatOrThrow()', () => {
     describe('valid', () => {
-      for (const example of EXAMPLES) {
+      for (const example of VALID_EXAMPLES) {
         const { description } = example;
         it(description, () => {
           const actual = parseFloatOrThrow(example.input);
@@ -167,7 +177,7 @@ describe('parse-float', () => {
 
   describe('parseFloatOrUndefined()', () => {
     describe('valid', () => {
-      for (const example of EXAMPLES) {
+      for (const example of VALID_EXAMPLES) {
         const { description } = example;
         it(description, () => {
           const actual = parseFloatOrUndefined(example.input);
