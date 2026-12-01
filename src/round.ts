@@ -13,7 +13,9 @@ const MAX_PRECISION = 308;
  * @param precision The number of decimal places, an integer from -308 to 308.
  * The default is 0.
  * @returns `value` rounded to `precision` decimal places. A value too large to
- * have digits below the precision is returned unchanged.
+ * have digits below the precision is returned unchanged. A value that rounds
+ * beyond the largest number JavaScript can represent returns `Infinity`, such
+ * as `round(1.7e308, -308)`.
  * @throws {Error} When `value` is not finite, or when `precision` is not an
  * integer from -308 to 308. The message is `'value' must be a finite number`
  * or `'precision' must be an integer from -308 to 308`, followed by the
