@@ -1,4 +1,4 @@
-import { formatValue } from './format-value';
+import { formatValue } from '@mrzli-jslib/inspect';
 
 // `padStart` throws a `RangeError` for huge lengths, so a cap gives a clear error.
 const MAX_MIN_LENGTH = 1000;

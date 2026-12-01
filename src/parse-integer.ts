@@ -1,4 +1,4 @@
-import { formatValue } from './format-value';
+import { formatValue } from '@mrzli-jslib/inspect';
 
 const INTEGER_REGEX = /^-?\d+$/;
 

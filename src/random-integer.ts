@@ -1,4 +1,4 @@
-import { formatValue } from './format-value';
+import { formatValue } from '@mrzli-jslib/inspect';
 
 /**
  * Returns a random integer from `min` to `max`, with both bounds inclusive. The

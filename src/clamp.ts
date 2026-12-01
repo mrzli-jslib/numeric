@@ -1,4 +1,4 @@
-import { formatValue } from './format-value';
+import { formatValue } from '@mrzli-jslib/inspect';
 
 /**
  * Limits a number to a range. Both bounds are inclusive, so a value equal to a

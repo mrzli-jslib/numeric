@@ -1,4 +1,4 @@
-import { formatValue } from './format-value';
+import { formatValue } from '@mrzli-jslib/inspect';
 
 // 10 ** 308 is the largest power of ten below Number.MAX_VALUE, so the
 // multiplier stays finite and nonzero for every precision in this range.
