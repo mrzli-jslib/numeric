@@ -49,64 +49,64 @@ describe('parse-integer', () => {
       {
         description: 'throws for an empty string',
         input: '',
-        expected: `${FORMAT_MESSAGE}, got ''`,
+        expected: `${FORMAT_MESSAGE}, got ""`,
       },
-      { description: 'throws for a space', input: ' ', expected: `${FORMAT_MESSAGE}, got ' '` },
-      { description: 'throws for a letter', input: 'a', expected: `${FORMAT_MESSAGE}, got 'a'` },
+      { description: 'throws for a space', input: ' ', expected: `${FORMAT_MESSAGE}, got " "` },
+      { description: 'throws for a letter', input: 'a', expected: `${FORMAT_MESSAGE}, got "a"` },
       {
         description: 'throws for a trailing letter',
         input: '11a',
-        expected: `${FORMAT_MESSAGE}, got '11a'`,
+        expected: `${FORMAT_MESSAGE}, got "11a"`,
       },
       {
         description: 'throws for a leading letter',
         input: 'a11',
-        expected: `${FORMAT_MESSAGE}, got 'a11'`,
+        expected: `${FORMAT_MESSAGE}, got "a11"`,
       },
       {
         description: 'throws for a leading space',
         input: ' 11',
-        expected: `${FORMAT_MESSAGE}, got ' 11'`,
+        expected: `${FORMAT_MESSAGE}, got " 11"`,
       },
       {
         description: 'throws for a plus sign',
         input: '+1',
-        expected: `${FORMAT_MESSAGE}, got '+1'`,
+        expected: `${FORMAT_MESSAGE}, got "+1"`,
       },
       {
         description: 'throws for a trailing point',
         input: '11.',
-        expected: `${FORMAT_MESSAGE}, got '11.'`,
+        expected: `${FORMAT_MESSAGE}, got "11."`,
       },
       {
         description: 'throws for a zero fraction',
         input: '11.0',
-        expected: `${FORMAT_MESSAGE}, got '11.0'`,
+        expected: `${FORMAT_MESSAGE}, got "11.0"`,
       },
       {
         description: 'throws for a fraction',
         input: '11.1',
-        expected: `${FORMAT_MESSAGE}, got '11.1'`,
+        expected: `${FORMAT_MESSAGE}, got "11.1"`,
       },
       {
         description: 'throws for exponent notation',
         input: '1e5',
-        expected: `${FORMAT_MESSAGE}, got '1e5'`,
+        expected: `${FORMAT_MESSAGE}, got "1e5"`,
       },
       {
         description: 'throws for an integer above the largest safe integer',
         input: '9007199254740992',
-        expected: `${SAFE_INTEGER_MESSAGE}, got '9007199254740992'`,
+        expected: `${SAFE_INTEGER_MESSAGE}, got "9007199254740992"`,
       },
       {
         description: 'throws for an integer below the smallest safe integer',
         input: '-9007199254740992',
-        expected: `${SAFE_INTEGER_MESSAGE}, got '-9007199254740992'`,
+        expected: `${SAFE_INTEGER_MESSAGE}, got "-9007199254740992"`,
       },
       {
         description: 'throws for an integer too large to be exact',
         input: '99999999999999999999',
-        expected: `${SAFE_INTEGER_MESSAGE}, got '99999999999999999999'`,
+        expected: `${SAFE_INTEGER_MESSAGE}, got "99999999999999999999"`,
       },
     ];
 

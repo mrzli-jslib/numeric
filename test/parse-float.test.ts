@@ -46,64 +46,64 @@ describe('parse-float', () => {
       {
         description: 'throws for an empty string',
         input: '',
-        expected: `${FORMAT_MESSAGE}, got ''`,
+        expected: `${FORMAT_MESSAGE}, got ""`,
       },
-      { description: 'throws for a space', input: ' ', expected: `${FORMAT_MESSAGE}, got ' '` },
-      { description: 'throws for a letter', input: 'a', expected: `${FORMAT_MESSAGE}, got 'a'` },
+      { description: 'throws for a space', input: ' ', expected: `${FORMAT_MESSAGE}, got " "` },
+      { description: 'throws for a letter', input: 'a', expected: `${FORMAT_MESSAGE}, got "a"` },
       {
         description: 'throws for a trailing letter',
         input: '11a',
-        expected: `${FORMAT_MESSAGE}, got '11a'`,
+        expected: `${FORMAT_MESSAGE}, got "11a"`,
       },
       {
         description: 'throws for a leading letter',
         input: 'a11',
-        expected: `${FORMAT_MESSAGE}, got 'a11'`,
+        expected: `${FORMAT_MESSAGE}, got "a11"`,
       },
       {
         description: 'throws for a leading space',
         input: ' 11',
-        expected: `${FORMAT_MESSAGE}, got ' 11'`,
+        expected: `${FORMAT_MESSAGE}, got " 11"`,
       },
       {
         description: 'throws for a plus sign',
         input: '+1',
-        expected: `${FORMAT_MESSAGE}, got '+1'`,
+        expected: `${FORMAT_MESSAGE}, got "+1"`,
       },
       {
         description: 'throws for a trailing point',
         input: '1.',
-        expected: `${FORMAT_MESSAGE}, got '1.'`,
+        expected: `${FORMAT_MESSAGE}, got "1."`,
       },
       {
         description: 'throws for a negative number with a trailing point',
         input: '-1.',
-        expected: `${FORMAT_MESSAGE}, got '-1.'`,
+        expected: `${FORMAT_MESSAGE}, got "-1."`,
       },
       {
         description: 'throws for a leading point',
         input: '.12',
-        expected: `${FORMAT_MESSAGE}, got '.12'`,
+        expected: `${FORMAT_MESSAGE}, got ".12"`,
       },
       {
         description: 'throws for exponent notation',
         input: '1e5',
-        expected: `${FORMAT_MESSAGE}, got '1e5'`,
+        expected: `${FORMAT_MESSAGE}, got "1e5"`,
       },
       {
         description: 'throws for a decimal comma',
         input: '1,2',
-        expected: `${FORMAT_MESSAGE}, got '1,2'`,
+        expected: `${FORMAT_MESSAGE}, got "1,2"`,
       },
       {
         description: 'throws for two points',
         input: '1.2.3',
-        expected: `${FORMAT_MESSAGE}, got '1.2.3'`,
+        expected: `${FORMAT_MESSAGE}, got "1.2.3"`,
       },
       {
         description: 'throws for a number too large to be finite',
         input: '1'.repeat(400),
-        expected: `'input' must parse to a finite number, got '${'1'.repeat(49)}…`,
+        expected: `'input' must parse to a finite number, got "${'1'.repeat(49)}…`,
       },
     ];
 

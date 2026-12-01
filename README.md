@@ -13,7 +13,7 @@ console.log(clamp(round(15.678, 1), 10, 12));
 
 ## Errors
 
-Every function throws an `Error` for invalid input. The message names the parameter, says what it must be, and ends with the received value, as in `'input' must be an integer, got '1.5'`. A string is shown in quotes, an object as JSON, and a result longer than 50 characters is cut and ends with `…`.
+Every function throws an `Error` for invalid input. The message names the parameter, says what it must be, and ends with the received value, as in `'input' must be an integer, got "1.5"`. A string is shown in double quotes, with escapes as in JSON. An object is shown as JSON, or as `[object]` when it cannot be turned into JSON, such as one with a circular reference. A function is shown as `[function]`. A result longer than 50 characters is cut to 50 characters and ends with `…`.
 
 ## API
 
