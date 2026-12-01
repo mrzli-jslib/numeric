@@ -18,6 +18,17 @@ const REQUIREMENTS: Readonly<Record<IntegerFailure, string>> = {
  *
  * Use `parseIntegerOrUndefined` where an invalid input is expected, such as
  * text a user typed.
+ *
+ * @param input The string to parse.
+ * @returns The safe integer that `input` holds.
+ * @throws {Error} When `input` is not a string, when it is not a string of
+ * digits with an optional leading minus sign, or when the integer it holds is
+ * outside the safe range. The message is `'input' must be a string`,
+ * `'input' must be an integer` or `'input' must parse to a safe integer`,
+ * followed by the received value.
+ * @example
+ * parseIntegerOrThrow('-12'); // -12
+ * parseIntegerOrThrow('5.0'); // throws
  */
 export function parseIntegerOrThrow(input: string): number {
   const result = parseIntegerResult(input);
@@ -31,6 +42,13 @@ export function parseIntegerOrThrow(input: string): number {
 /**
  * Parses like `parseIntegerOrThrow`, but returns `undefined` instead of
  * throwing when the input is invalid.
+ *
+ * @param input The string to parse.
+ * @returns The safe integer that `input` holds, or `undefined` when `input` is
+ * invalid.
+ * @example
+ * parseIntegerOrUndefined('-12'); // -12
+ * parseIntegerOrUndefined('5.0'); // undefined
  */
 export function parseIntegerOrUndefined(input: string): number | undefined {
   const result = parseIntegerResult(input);

@@ -18,6 +18,16 @@ const REQUIREMENTS: Readonly<Record<FloatFailure, string>> = {
  *
  * Use `parseFloatOrUndefined` where an invalid input is expected, such as text
  * a user typed.
+ *
+ * @param input The string to parse.
+ * @returns The number that `input` holds.
+ * @throws {Error} When `input` is not a string, when it is not a decimal
+ * number, or when the number it holds is too large to be finite. The message
+ * is `'input' must be a string`, `'input' must be a decimal number` or
+ * `'input' must parse to a finite number`, followed by the received value.
+ * @example
+ * parseFloatOrThrow('-12.5'); // -12.5
+ * parseFloatOrThrow('12abc'); // throws
  */
 export function parseFloatOrThrow(input: string): number {
   const result = parseFloatResult(input);
@@ -31,6 +41,13 @@ export function parseFloatOrThrow(input: string): number {
 /**
  * Parses like `parseFloatOrThrow`, but returns `undefined` instead of throwing
  * when the input is invalid.
+ *
+ * @param input The string to parse.
+ * @returns The number that `input` holds, or `undefined` when `input` is
+ * invalid.
+ * @example
+ * parseFloatOrUndefined('-12.5'); // -12.5
+ * parseFloatOrUndefined('12abc'); // undefined
  */
 export function parseFloatOrUndefined(input: string): number | undefined {
   const result = parseFloatResult(input);

@@ -4,6 +4,23 @@ import { formatValue } from './format-value';
 // multiplier stays finite and nonzero for every precision in this range.
 const MAX_PRECISION = 308;
 
+/**
+ * Rounds a number to a number of decimal places. A tie rounds toward positive
+ * infinity, as `Math.round` does. A negative precision rounds to tens,
+ * hundreds and so on.
+ *
+ * @param value The number to round.
+ * @param precision The number of decimal places, an integer from -308 to 308.
+ * The default is 0.
+ * @returns `value` rounded to `precision` decimal places. A value too large to
+ * have digits below the precision is returned unchanged.
+ * @throws {Error} When `value` is not finite, or when `precision` is not an
+ * integer from -308 to 308.
+ * @example
+ * round(15.678); // 16
+ * round(15.678, 1); // 15.7
+ * round(1567, -2); // 1600
+ */
 export function round(value: number, precision: number = 0): number {
   if (!Number.isFinite(value)) {
     throw new Error(`'value' must be a finite number, got ${formatValue(value)}`);

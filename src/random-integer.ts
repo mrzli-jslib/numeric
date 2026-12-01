@@ -1,5 +1,19 @@
 import { formatValue } from './format-value';
 
+/**
+ * Returns a random integer from `min` to `max`, with both bounds inclusive and
+ * every integer in the range equally likely. It uses `Math.random`, so it is
+ * not suitable for security purposes.
+ *
+ * @param min The lowest integer to return, a safe integer.
+ * @param max The highest integer to return, a safe integer.
+ * @returns A random integer that is at least `min` and at most `max`.
+ * @throws {Error} When `min` or `max` is not a safe integer, or when `min` is
+ * greater than `max`.
+ * @example
+ * randomInteger(1, 6); // 4
+ * randomInteger(5, 5); // 5
+ */
 export function randomInteger(min: number, max: number): number {
   if (!Number.isSafeInteger(min)) {
     throw new Error(`'min' must be a safe integer, got ${formatValue(min)}`);
