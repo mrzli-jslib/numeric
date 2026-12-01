@@ -2,12 +2,6 @@
 
 Number utility functions: clamping, rounding, zero padding, strict parsing of numbers and random integers.
 
-## Install
-
-```sh
-npm install @mrzli-jslib/numeric
-```
-
 ## Usage
 
 ```ts

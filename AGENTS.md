@@ -24,7 +24,6 @@ its API.
 
 ## Checks
 
-- `bun run build` builds the package.
 - `git diff --check` for every change.
 - `bun run fmt:check` too for a docs-only change.
 - `bun run preflight` for anything else.
