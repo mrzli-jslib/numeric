@@ -107,6 +107,27 @@ console.log(output);
 // 15
 ```
 
+A negative `precision` rounds to tens, hundreds and so on.
+
+```ts
+round(1234, -2); // 1200
+round(15, -1); // 20
+```
+
+Halves round toward positive infinity, as with `Math.round`.
+
+```ts
+round(2.5); // 3
+round(-2.5); // -2
+round(0.125, 2); // 0.13
+```
+
+The result has the usual floating-point limits: `round(1.005, 2)` is `1`, because `1.005` is stored as a number slightly below it.
+
+A value too large to scale to the `precision` has no digits to round, and is returned unchanged.
+
+Throws if `precision` is not an integer from `-308` to `308`.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
