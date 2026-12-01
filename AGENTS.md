@@ -36,4 +36,4 @@ its API.
 - `randomInteger` reads `Math.random` itself, as an exception to the shared
   rule that effects come from the caller: it is the library's source of
   randomness, and callers don't pass one in. The lint ban on `Math.random` is
-  disabled for that line. Its tests stub `Math.random` with `vi.spyOn`.
+  disabled for that line.
