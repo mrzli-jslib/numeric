@@ -16,7 +16,7 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
   `test/unit/object/<name>.test.ts`.
 - Code that exists only as types, such as type helpers, gets type tests with
   Vitest's `expectTypeOf` in a `.test-d.ts` file at the same place, such as
-  `test/unit/object/set-fields.test-d.ts`. Every library runs
+  `test/unit/object/set-property-types.test-d.ts`. Every library runs
   Vitest in its typecheck mode, enabled in `vitest.config.ts`, so `test`
   checks them along with the other tests.
 - Code in `src/` gains no code, parameter, optional input or export that
@@ -85,9 +85,9 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
   function under test. Name each case `it('<what it does>')` in plain words.
 - For a type under test, such as a type helper, nest `describe('TypeName')`,
   without parentheses, in place of `describe('functionName()')`, and name the
-  resulting type before checking it: `type Actual = SetFields<...>;` and then
-  `expectTypeOf<Actual>()...`. A `.test-d.ts` file that tests functions keeps
-  `describe('fn()')`.
+  resulting type before checking it: `type Actual = SetPropertyTypes<...>;`
+  and then `expectTypeOf<Actual>()...`. A `.test-d.ts` file that tests
+  functions keeps `describe('fn()')`.
 - Cases that share their setup, action and check, and differ only in inputs,
   conditions or expected results, form a table: a readonly list of typed
   cases with `input` and `expected` fields. Run the table in a loop, with one
