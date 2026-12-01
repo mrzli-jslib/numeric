@@ -77,7 +77,7 @@ parseIntegerOrThrow('99999999999999999999'); // throws
 
 Pads a non-negative integer with zeros on the left, to at least `minLength` characters. A value with more digits is returned unpadded.
 
-Throws if `value` is not a non-negative safe integer, or if `minLength` is not a positive safe integer.
+Throws if `value` is not a non-negative safe integer, or if `minLength` is not an integer from `1` to `1000`.
 
 ```ts
 const output = padNonNegativeIntegerWithZeros(15, 5);

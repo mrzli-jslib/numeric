@@ -8,7 +8,7 @@ interface PadInput {
 }
 
 const VALUE_MESSAGE = "'value' must be a non-negative safe integer, got";
-const MIN_LENGTH_MESSAGE = "'minLength' must be a positive safe integer, got";
+const MIN_LENGTH_MESSAGE = "'minLength' must be an integer from 1 to 1000, got";
 
 describe('pad', () => {
   describe('padNonNegativeIntegerWithZeros()', () => {
@@ -53,6 +53,11 @@ describe('pad', () => {
         description: 'returns a value with more digits than minLength unpadded',
         input: { value: 2111, minLength: 3 },
         expected: '2111',
+      },
+      {
+        description: 'pads to the maximum minLength',
+        input: { value: 7, minLength: 1000 },
+        expected: `${'0'.repeat(999)}7`,
       },
       {
         description: 'pads the largest safe integer',
@@ -105,6 +110,16 @@ describe('pad', () => {
         description: 'throws for a value that would print in exponent notation',
         input: { value: 1e21, minLength: 3 },
         expected: `${VALUE_MESSAGE} 1e+21`,
+      },
+      {
+        description: 'throws for a minLength above the maximum',
+        input: { value: 1, minLength: 1001 },
+        expected: `${MIN_LENGTH_MESSAGE} 1001`,
+      },
+      {
+        description: 'throws for a huge minLength',
+        input: { value: 1, minLength: 2 ** 40 },
+        expected: `${MIN_LENGTH_MESSAGE} 1099511627776`,
       },
       {
         description: 'throws for a zero minLength',
