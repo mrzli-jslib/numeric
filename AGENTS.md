@@ -26,7 +26,7 @@ its API.
 
 - `git diff --check` for every change.
 - `bun run fmt:check` too for a docs-only change.
-- `bun run preflight` for anything else.
+- `bun run verify` for anything else.
 
 ## Notes
 
