@@ -16,8 +16,7 @@ its API.
 - The library is self-contained. Nothing in it depends on the meta repository
   or on sibling folders.
 - Bun is the package manager and runner, unless this file names an exception.
-- Leave `bunfig.toml` alone. It holds the minimum release age for
-  dependencies.
+- Leave the minimum release age settings in `bunfig.toml` alone.
 - Work in progress goes in `.scratch/`. Transient files go in
   `.scratch/temp/`, which Git ignores. Potential work goes in
   `.scratch/backlog.md`.
