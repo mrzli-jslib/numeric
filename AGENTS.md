@@ -15,7 +15,8 @@ its API.
   README in the same change.
 - The library is self-contained. Nothing in it depends on the meta repository
   or on sibling folders.
-- Bun is the package manager and runner, unless this file names an exception.
+- Bun is the package manager and runner, unless
+  `docs/conventions/library.md` names an exception.
 - Ask before changing `bunfig.toml`. It sets how dependencies are installed:
   exact versions and a minimum release age.
 - Work in progress goes in `.scratch/`. Transient files go in
