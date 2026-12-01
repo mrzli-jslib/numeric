@@ -5,11 +5,11 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
 ## Where tests go
 
 - Vitest runs the tests, through the library's `test` script.
-- Tests are in `test/`, in one folder per kind of test. Today there is one
-  kind, unit tests, in `test/unit/`. Later kinds get sibling folders, such as
-  `test/bench/` for benchmarks and `test/integration/`. A library gets a
-  Vitest project for a kind only when it has a second kind that must run
-  separately, not before.
+- Tests are in `test/`, in one folder per kind of test: unit tests in
+  `test/unit/`, benchmarks in `test/bench/`, and later kinds such as
+  `test/integration/`. Benchmarks need no Vitest project, because Vitest's
+  benchmark mode separates them by itself. A library gets a Vitest project
+  for another kind only when that kind must run separately, not before.
 - Unit tests are one file per source file, named after it, in the same
   folders as in `src/`, under `test/unit/`: `src/parse-float.ts` is tested in
   `test/unit/parse-float.test.ts`, and `src/object/<name>.ts` in
@@ -45,6 +45,13 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
 - Where a plain built-in does the same work without the checks, add it as a
   comparison in the same `bench.compare()`, so the table shows the cost of
   the checks, such as `Math.round(value * 100) / 100` against `round`.
+- Read the inputs of both sides of a comparison from a non-constant source,
+  such as a field of a local `input` object, so the engine cannot fold them
+  into a constant.
+- Assign each imported function to a local constant, such as
+  `const clampLocal = clamp;`, and time that. Vitest's module runner turns
+  imports into getters, and calling through them adds overhead to the timed
+  loop and triggers a warning.
 - Keep Vitest's defaults for the time budget and iterations unless a
   benchmark needs more resolution.
 
