@@ -6,8 +6,9 @@ These rules apply to the TypeScript code of every `@mrzli-jslib/*` library.
 Oxlint and oxfmt enforce some of them. The rest are review checks.
 
 A unit is any code with its own interface, such as a module, a class or a
-function. The rules are defaults for code that is maintained. A library's own
-`AGENTS.md` may set a different rule for a clear reason, and states it there.
+function. The rules are defaults for code that is maintained. A library's
+`docs/conventions/library.md` may set a different rule for a clear reason,
+and states it there.
 
 A change that touches a unit also brings that unit's existing code in line
 with these rules, unless the code departs from them for a clear reason.

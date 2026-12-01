@@ -21,10 +21,10 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
   install it, how to use it, its API with an example for each export, and its
   license. A change to the exports of `src/index.ts` updates the README in the
   same change.
-- `AGENTS.md` is for agents and contributors: what the library is, how to
-  build and check it, and its own rules. It points to
-  `docs/conventions/shared/` for the rules that all `@mrzli-jslib/*` libraries
-  share.
+- `AGENTS.md` is for agents and contributors: what the library is and how to
+  build and check it. It points to `docs/conventions/shared/` for the rules
+  that all `@mrzli-jslib/*` libraries share, and to
+  `docs/conventions/library.md` for the library's own rules.
 - `docs/conventions/shared/` holds those shared rules. They are copied from
   the meta repository and edited there.
 - Code comments, JSDoc comments on exports included, follow
