@@ -84,6 +84,18 @@ describe('pad', () => {
         },
         {
           input: {
+            value: 1e21,
+            maxLength: 3,
+          },
+        },
+        {
+          input: {
+            value: 2 ** 53,
+            maxLength: 3,
+          },
+        },
+        {
+          input: {
             value: 1,
             maxLength: 0,
           },
