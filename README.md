@@ -52,6 +52,16 @@ parseFloatOrThrow('5e2'); // throws
 parseFloatOrThrow('1'.repeat(400)); // throws
 ```
 
+### `parseFloatOrUndefined`
+
+Parses a string to a number like `parseFloatOrThrow`, with the same strict rules, but returns `undefined` instead of throwing when the input is invalid. Use it for text a user typed, where the caller shows an error rather than catching one.
+
+```ts
+parseFloatOrUndefined('15.123456'); // 15.123456
+parseFloatOrUndefined('15.'); // undefined
+parseFloatOrUndefined('12abc'); // undefined
+```
+
 ### `parseIntegerOrThrow`
 
 Parses a string to an integer.
@@ -71,6 +81,16 @@ parseIntegerOrThrow('a'); // throws
 parseIntegerOrThrow('15.2'); // throws
 parseIntegerOrThrow('+15'); // throws
 parseIntegerOrThrow('99999999999999999999'); // throws
+```
+
+### `parseIntegerOrUndefined`
+
+Parses a string to an integer like `parseIntegerOrThrow`, with the same strict rules, but returns `undefined` instead of throwing when the input is invalid. Use it for text a user typed, where the caller shows an error rather than catching one.
+
+```ts
+parseIntegerOrUndefined('15'); // 15
+parseIntegerOrUndefined('15.2'); // undefined
+parseIntegerOrUndefined('99999999999999999999'); // undefined
 ```
 
 ### `randomInteger`

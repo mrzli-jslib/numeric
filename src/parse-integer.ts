@@ -2,19 +2,53 @@ import { formatValue } from './format-value';
 
 const INTEGER_REGEX = /^-?\d+$/;
 
+type IntegerFailure = 'not-string' | 'not-integer' | 'not-safe';
+
+const REQUIREMENTS: Readonly<Record<IntegerFailure, string>> = {
+  'not-string': 'be a string',
+  'not-integer': 'be an integer',
+  'not-safe': 'parse to a safe integer',
+};
+
+/**
+ * Parses a string of digits with an optional leading minus sign to a safe
+ * integer. Throws an `Error` for anything else, such as `"12abc"`, `"5.0"`,
+ * `"+5"`, a value that is not a string, or an integer outside the safe range.
+ *
+ * Use `parseIntegerOrUndefined` where an invalid input is expected, such as
+ * text a user typed.
+ */
 export function parseIntegerOrThrow(input: string): number {
+  const result = parseInteger(input);
+  if (typeof result === 'number') {
+    return result;
+  }
+
+  throw new Error(getFailureMessage(result, input));
+}
+
+/**
+ * Parses like `parseIntegerOrThrow`, but returns `undefined` instead of
+ * throwing when the input is invalid.
+ */
+export function parseIntegerOrUndefined(input: string): number | undefined {
+  const result = parseInteger(input);
+  return typeof result === 'number' ? result : undefined;
+}
+
+function parseInteger(input: string): number | IntegerFailure {
   if (typeof input !== 'string') {
-    throw new Error(`'input' must be a string, got ${formatValue(input)}`);
+    return 'not-string';
   }
 
   if (!INTEGER_REGEX.test(input)) {
-    throw new Error(`'input' must be an integer, got ${formatValue(input)}`);
+    return 'not-integer';
   }
 
   const result = Number.parseInt(input, 10);
-  if (!Number.isSafeInteger(result)) {
-    throw new Error(`'input' must parse to a safe integer, got ${formatValue(input)}`);
-  }
+  return Number.isSafeInteger(result) ? result : 'not-safe';
+}
 
-  return result;
+function getFailureMessage(failure: IntegerFailure, input: string): string {
+  return `'input' must ${REQUIREMENTS[failure]}, got ${formatValue(input)}`;
 }
