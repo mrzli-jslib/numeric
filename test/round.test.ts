@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { round } from '../src/round.js';
+import { round } from '../src/round';
 
 describe('round', () => {
   describe('round()', () => {

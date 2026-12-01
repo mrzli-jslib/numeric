@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseFloatOrThrow } from '../src/parse-float.js';
+import { parseFloatOrThrow } from '../src/parse-float';
 
 describe('parse-float', () => {
   describe('parseFloatOrThrow()', () => {

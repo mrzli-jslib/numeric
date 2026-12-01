@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { padNonNegativeIntWithZeroes } from '../src/pad.js';
+import { padNonNegativeIntWithZeroes } from '../src/pad';
 
 describe('pad', () => {
   describe('padNonNegativeIntWithZeroes()', () => {

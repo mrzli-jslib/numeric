@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { clamp } from '../src/clamp.js';
+import { clamp } from '../src/clamp';
 
 describe('clamp', () => {
   describe('clamp()', () => {

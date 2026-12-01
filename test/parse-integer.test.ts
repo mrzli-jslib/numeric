@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseIntegerOrThrow } from '../src/parse-integer.js';
+import { parseIntegerOrThrow } from '../src/parse-integer';
 
 describe('parse-integer', () => {
   describe('parseIntegerOrThrow()', () => {
