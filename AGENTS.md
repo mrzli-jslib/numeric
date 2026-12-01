@@ -25,6 +25,8 @@ its API.
 
 - `bun run verify` for every change.
 - `git diff --check` for every change.
+- `bun run coverage` prints a per-file coverage table on demand. It has no
+  thresholds and is not part of `verify`.
 
 ## Notes
 
