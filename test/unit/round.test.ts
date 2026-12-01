@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { round } from '../../src/round';
 
 const PRECISION_MESSAGE = "'precision' must be an integer from -308 to 308, got";
+const VALUE_MESSAGE = "'value' must be a finite number, got";
 
 describe('round', () => {
   describe('round()', () => {
@@ -127,11 +128,6 @@ describe('round', () => {
             input: { value: Number.MAX_VALUE, precision: 0 },
             expected: Number.MAX_VALUE,
           },
-          {
-            description: 'returns infinity unchanged',
-            input: { value: Number.POSITIVE_INFINITY, precision: 2 },
-            expected: Number.POSITIVE_INFINITY,
-          },
         ];
 
         for (const example of EXAMPLES) {
@@ -148,34 +144,52 @@ describe('round', () => {
     describe('throws', () => {
       interface InvalidExample {
         readonly description: string;
-        readonly input: number;
+        readonly input: {
+          readonly value: number;
+          readonly precision: number;
+        };
         readonly expected: string;
       }
 
       const INVALID_EXAMPLES: readonly InvalidExample[] = [
         {
+          description: 'throws for a NaN value',
+          input: { value: Number.NaN, precision: 2 },
+          expected: `${VALUE_MESSAGE} NaN`,
+        },
+        {
+          description: 'throws for an infinite value',
+          input: { value: Number.POSITIVE_INFINITY, precision: 2 },
+          expected: `${VALUE_MESSAGE} Infinity`,
+        },
+        {
+          description: 'throws for a negative infinite value',
+          input: { value: Number.NEGATIVE_INFINITY, precision: 2 },
+          expected: `${VALUE_MESSAGE} -Infinity`,
+        },
+        {
           description: 'throws for a fractional precision',
-          input: 0.5,
+          input: { value: 1, precision: 0.5 },
           expected: `${PRECISION_MESSAGE} 0.5`,
         },
         {
           description: 'throws for a precision above the range',
-          input: 309,
+          input: { value: 1, precision: 309 },
           expected: `${PRECISION_MESSAGE} 309`,
         },
         {
           description: 'throws for a precision below the range',
-          input: -309,
+          input: { value: 1, precision: -309 },
           expected: `${PRECISION_MESSAGE} -309`,
         },
         {
           description: 'throws for a NaN precision',
-          input: Number.NaN,
+          input: { value: 1, precision: Number.NaN },
           expected: `${PRECISION_MESSAGE} NaN`,
         },
         {
           description: 'throws for an infinite precision',
-          input: Number.POSITIVE_INFINITY,
+          input: { value: 1, precision: Number.POSITIVE_INFINITY },
           expected: `${PRECISION_MESSAGE} Infinity`,
         },
       ];
@@ -183,8 +197,9 @@ describe('round', () => {
       for (const example of INVALID_EXAMPLES) {
         const { description } = example;
         it(description, () => {
+          const { value, precision } = example.input;
           const call = () => {
-            round(1, example.input);
+            round(value, precision);
           };
           expect(call).toThrow(new Error(example.expected));
         });

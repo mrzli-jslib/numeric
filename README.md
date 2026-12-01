@@ -124,7 +124,7 @@ Floating-point limits apply. For example, `round(1.005, 2)` is `1`, because `1.0
 
 A value too large to scale to the `precision` has no digits to round, and is returned unchanged. A value that rounds up past `Number.MAX_VALUE` gives `Infinity`, as in `round(Number.MAX_VALUE, -308)`.
 
-Throws if `precision` is not an integer from `-308` to `308`.
+Throws if `value` is `NaN` or infinite, or if `precision` is not an integer from `-308` to `308`.
 
 ### `zeroPad`
 

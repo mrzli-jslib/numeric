@@ -5,6 +5,10 @@ import { formatValue } from './format-value';
 const MAX_PRECISION = 308;
 
 export function round(value: number, precision: number = 0): number {
+  if (!Number.isFinite(value)) {
+    throw new Error(`'value' must be a finite number, got ${formatValue(value)}`);
+  }
+
   if (!Number.isInteger(precision) || Math.abs(precision) > MAX_PRECISION) {
     throw new Error(
       `'precision' must be an integer from ${-MAX_PRECISION} to ${MAX_PRECISION}, got ${formatValue(precision)}`,
