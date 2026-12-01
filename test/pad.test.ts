@@ -2,126 +2,138 @@ import { describe, expect, it } from 'vitest';
 
 import { padNonNegativeIntegerWithZeros } from '../src/pad';
 
+interface PadInput {
+  readonly value: number;
+  readonly minLength: number;
+}
+
+const VALUE_MESSAGE = "'value' must be a non-negative safe integer";
+const MIN_LENGTH_MESSAGE = "'minLength' must be a positive safe integer";
+
 describe('pad', () => {
   describe('padNonNegativeIntegerWithZeros()', () => {
-    describe('valid', () => {
-      interface Example {
-        readonly input: {
-          readonly value: number;
-          readonly minLength: number;
-        };
-        readonly expected: string;
-      }
+    interface Example {
+      readonly description: string;
+      readonly input: PadInput;
+      readonly expected: string;
+    }
 
-      const EXAMPLES: readonly Example[] = [
-        {
-          input: {
-            value: 1,
-            minLength: 3,
-          },
-          expected: '001',
-        },
-        {
-          input: {
-            value: 1,
-            minLength: 4,
-          },
-          expected: '0001',
-        },
-        {
-          input: {
-            value: 10,
-            minLength: 3,
-          },
-          expected: '010',
-        },
-        {
-          input: {
-            value: 2111,
-            minLength: 3,
-          },
-          expected: '2111',
-        },
-        {
-          input: {
-            value: 0,
-            minLength: 3,
-          },
-          expected: '000',
-        },
-      ];
+    const EXAMPLES: readonly Example[] = [
+      {
+        description: 'pads a one-digit value',
+        input: { value: 1, minLength: 3 },
+        expected: '001',
+      },
+      {
+        description: 'pads to a longer length',
+        input: { value: 1, minLength: 4 },
+        expected: '0001',
+      },
+      {
+        description: 'pads a two-digit value',
+        input: { value: 10, minLength: 3 },
+        expected: '010',
+      },
+      {
+        description: 'pads zero',
+        input: { value: 0, minLength: 3 },
+        expected: '000',
+      },
+      {
+        description: 'pads negative zero like zero',
+        input: { value: -0, minLength: 3 },
+        expected: '000',
+      },
+      {
+        description: 'returns a value with as many digits as minLength unpadded',
+        input: { value: 123, minLength: 3 },
+        expected: '123',
+      },
+      {
+        description: 'returns a value with more digits than minLength unpadded',
+        input: { value: 2111, minLength: 3 },
+        expected: '2111',
+      },
+      {
+        description: 'pads the largest safe integer',
+        input: { value: Number.MAX_SAFE_INTEGER, minLength: 20 },
+        expected: '00009007199254740991',
+      },
+    ];
 
-      for (const example of EXAMPLES) {
-        const description = JSON.stringify(example);
-        it(description, () => {
-          expect(
-            padNonNegativeIntegerWithZeros(example.input.value, example.input.minLength),
-          ).toEqual(example.expected);
-        });
-      }
-    });
+    for (const example of EXAMPLES) {
+      const { description } = example;
+      it(description, () => {
+        const { value, minLength } = example.input;
+        expect(padNonNegativeIntegerWithZeros(value, minLength)).toBe(example.expected);
+      });
+    }
 
-    describe('throws', () => {
-      interface Example {
-        readonly input: {
-          readonly value: number;
-          readonly minLength: number;
-        };
-      }
+    interface InvalidExample {
+      readonly description: string;
+      readonly input: PadInput;
+      readonly expected: string;
+    }
 
-      const EXAMPLES: readonly Example[] = [
-        {
-          input: {
-            value: -1,
-            minLength: 3,
-          },
-        },
-        {
-          input: {
-            value: 1.2,
-            minLength: 3,
-          },
-        },
-        {
-          input: {
-            value: 1e21,
-            minLength: 3,
-          },
-        },
-        {
-          input: {
-            value: 2 ** 53,
-            minLength: 3,
-          },
-        },
-        {
-          input: {
-            value: 1,
-            minLength: 0,
-          },
-        },
-        {
-          input: {
-            value: 1,
-            minLength: -1,
-          },
-        },
-        {
-          input: {
-            value: 1,
-            minLength: 5.2,
-          },
-        },
-      ];
+    const INVALID_EXAMPLES: readonly InvalidExample[] = [
+      {
+        description: 'throws for a negative value',
+        input: { value: -1, minLength: 3 },
+        expected: VALUE_MESSAGE,
+      },
+      {
+        description: 'throws for a fractional value',
+        input: { value: 1.2, minLength: 3 },
+        expected: VALUE_MESSAGE,
+      },
+      {
+        description: 'throws for a NaN value',
+        input: { value: Number.NaN, minLength: 3 },
+        expected: VALUE_MESSAGE,
+      },
+      {
+        description: 'throws for an infinite value',
+        input: { value: Number.POSITIVE_INFINITY, minLength: 3 },
+        expected: VALUE_MESSAGE,
+      },
+      {
+        description: 'throws for a value above the largest safe integer',
+        input: { value: 2 ** 53, minLength: 3 },
+        expected: VALUE_MESSAGE,
+      },
+      {
+        description: 'throws for a value that would print in exponent notation',
+        input: { value: 1e21, minLength: 3 },
+        expected: VALUE_MESSAGE,
+      },
+      {
+        description: 'throws for a zero minLength',
+        input: { value: 1, minLength: 0 },
+        expected: MIN_LENGTH_MESSAGE,
+      },
+      {
+        description: 'throws for a negative minLength',
+        input: { value: 1, minLength: -1 },
+        expected: MIN_LENGTH_MESSAGE,
+      },
+      {
+        description: 'throws for a fractional minLength',
+        input: { value: 1, minLength: 5.2 },
+        expected: MIN_LENGTH_MESSAGE,
+      },
+      {
+        description: 'throws for an infinite minLength',
+        input: { value: 1, minLength: Number.POSITIVE_INFINITY },
+        expected: MIN_LENGTH_MESSAGE,
+      },
+    ];
 
-      for (const example of EXAMPLES) {
-        const description = JSON.stringify(example);
-        it(description, () => {
-          expect(() =>
-            padNonNegativeIntegerWithZeros(example.input.value, example.input.minLength),
-          ).toThrow('must be');
-        });
-      }
-    });
+    for (const example of INVALID_EXAMPLES) {
+      const { description } = example;
+      it(description, () => {
+        const { value, minLength } = example.input;
+        expect(() => padNonNegativeIntegerWithZeros(value, minLength)).toThrow(example.expected);
+      });
+    }
   });
 });

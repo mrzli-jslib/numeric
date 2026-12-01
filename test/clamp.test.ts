@@ -2,102 +2,106 @@ import { describe, expect, it } from 'vitest';
 
 import { clamp } from '../src/clamp';
 
+interface ClampInput {
+  readonly value: number;
+  readonly min: number;
+  readonly max: number;
+}
+
 describe('clamp', () => {
   describe('clamp()', () => {
     interface Example {
-      readonly input: {
-        readonly value: number;
-        readonly min: number;
-        readonly max: number;
-      };
+      readonly description: string;
+      readonly input: ClampInput;
       readonly expected: number;
     }
 
     const EXAMPLES: readonly Example[] = [
       {
-        input: {
-          value: 0,
-          min: 0,
-          max: 0,
-        },
-        expected: 0,
-      },
-      {
-        input: {
-          value: 0,
-          min: 0,
-          max: 10,
-        },
-        expected: 0,
-      },
-      {
-        input: {
-          value: 1,
-          min: 0,
-          max: 10,
-        },
+        description: 'returns a value inside the range unchanged',
+        input: { value: 1, min: 0, max: 10 },
         expected: 1,
       },
       {
-        input: {
-          value: 10,
-          min: 0,
-          max: 10,
-        },
+        description: 'returns a value equal to min unchanged',
+        input: { value: 0, min: 0, max: 10 },
+        expected: 0,
+      },
+      {
+        description: 'returns a value equal to max unchanged',
+        input: { value: 10, min: 0, max: 10 },
         expected: 10,
       },
       {
-        input: {
-          value: 0,
-          min: 1,
-          max: 10,
-        },
-        expected: 1,
-      },
-      {
-        input: {
-          value: 0,
-          min: -1,
-          max: 10,
-        },
-        expected: 0,
-      },
-      {
-        input: {
-          value: -2,
-          min: -1,
-          max: 10,
-        },
+        description: 'returns min for a value below the range',
+        input: { value: -2, min: -1, max: 10 },
         expected: -1,
       },
       {
-        input: {
-          value: 20,
-          min: 0,
-          max: 10,
-        },
+        description: 'returns max for a value above the range',
+        input: { value: 20, min: 0, max: 10 },
         expected: 10,
+      },
+      {
+        description: 'returns the bound when min equals max',
+        input: { value: 5, min: 3, max: 3 },
+        expected: 3,
+      },
+      {
+        description: 'accepts infinite bounds',
+        input: { value: 5, min: Number.NEGATIVE_INFINITY, max: Number.POSITIVE_INFINITY },
+        expected: 5,
+      },
+      {
+        description: 'clamps a very large value',
+        input: { value: Number.MAX_VALUE, min: 0, max: 10 },
+        expected: 10,
+      },
+      {
+        description: 'keeps negative zero inside the range',
+        input: { value: -0, min: -1, max: 1 },
+        expected: -0,
       },
     ];
 
     for (const example of EXAMPLES) {
-      const description = JSON.stringify(example);
+      const { description } = example;
       it(description, () => {
-        const actual = clamp(example.input.value, example.input.min, example.input.max);
-        expect(actual).toEqual(example.expected);
+        const { value, min, max } = example.input;
+        expect(clamp(value, min, max)).toBe(example.expected);
       });
     }
 
-    it('throws when min is greater than max', () => {
-      expect(() => clamp(5, 10, 0)).toThrow("'min' must be less than or equal to 'max'");
-    });
+    interface InvalidExample {
+      readonly description: string;
+      readonly input: ClampInput;
+      readonly expected: string;
+    }
 
-    it('throws when min is NaN', () => {
-      expect(() => clamp(5, Number.NaN, 10)).toThrow("'min' must not be NaN");
-    });
+    const INVALID_EXAMPLES: readonly InvalidExample[] = [
+      {
+        description: 'throws when min is greater than max',
+        input: { value: 5, min: 10, max: 0 },
+        expected: "'min' must be less than or equal to 'max'",
+      },
+      {
+        description: 'throws when min is NaN',
+        input: { value: 5, min: Number.NaN, max: 10 },
+        expected: "'min' must not be NaN",
+      },
+      {
+        description: 'throws when max is NaN',
+        input: { value: 5, min: 0, max: Number.NaN },
+        expected: "'max' must not be NaN",
+      },
+    ];
 
-    it('throws when max is NaN', () => {
-      expect(() => clamp(5, 0, Number.NaN)).toThrow("'max' must not be NaN");
-    });
+    for (const example of INVALID_EXAMPLES) {
+      const { description } = example;
+      it(description, () => {
+        const { value, min, max } = example.input;
+        expect(() => clamp(value, min, max)).toThrow(example.expected);
+      });
+    }
   });
 });

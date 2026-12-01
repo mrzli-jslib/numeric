@@ -2,108 +2,106 @@ import { describe, expect, it } from 'vitest';
 
 import { parseIntegerOrThrow } from '../src/parse-integer';
 
+const FORMAT_MESSAGE = "'input' must be an integer";
+const SAFE_INTEGER_MESSAGE = "'input' must parse to a safe integer";
+
 describe('parse-integer', () => {
   describe('parseIntegerOrThrow()', () => {
-    describe('valid', () => {
-      interface Example {
-        readonly input: string;
-        readonly expected: number;
-      }
+    interface Example {
+      readonly description: string;
+      readonly input: string;
+      readonly expected: number;
+    }
 
-      const EXAMPLES: readonly Example[] = [
-        {
-          input: '0',
-          expected: 0,
-        },
-        {
-          input: '1',
-          expected: 1,
-        },
-        {
-          input: '5',
-          expected: 5,
-        },
-        {
-          input: '55',
-          expected: 55,
-        },
-        {
-          input: '-1',
-          expected: -1,
-        },
-        {
-          input: '-55',
-          expected: -55,
-        },
-      ];
+    const EXAMPLES: readonly Example[] = [
+      { description: 'parses zero', input: '0', expected: 0 },
+      { description: 'parses negative zero', input: '-0', expected: -0 },
+      { description: 'parses a one-digit integer', input: '5', expected: 5 },
+      { description: 'parses a two-digit integer', input: '55', expected: 55 },
+      { description: 'parses a negative integer', input: '-55', expected: -55 },
+      { description: 'parses a leading zero', input: '007', expected: 7 },
+      {
+        description: 'parses the largest safe integer',
+        input: '9007199254740991',
+        expected: Number.MAX_SAFE_INTEGER,
+      },
+      {
+        description: 'parses the smallest safe integer',
+        input: '-9007199254740991',
+        expected: Number.MIN_SAFE_INTEGER,
+      },
+    ];
 
-      for (const example of EXAMPLES) {
-        const description = JSON.stringify(example);
-        it(description, () => {
-          expect(parseIntegerOrThrow(example.input)).toEqual(example.expected);
-        });
-      }
-    });
+    for (const example of EXAMPLES) {
+      const { description } = example;
+      it(description, () => {
+        expect(parseIntegerOrThrow(example.input)).toBe(example.expected);
+      });
+    }
 
-    describe('throws', () => {
-      interface Example {
-        readonly input: string;
-      }
+    interface InvalidExample {
+      readonly description: string;
+      readonly input: string;
+      readonly expected: string;
+    }
 
-      const EXAMPLES: readonly Example[] = [
-        {
-          input: '',
-        },
-        {
-          input: ' ',
-        },
-        {
-          input: 'a',
-        },
-        {
-          input: '11a',
-        },
-        {
-          input: '11.',
-        },
-        {
-          input: '11.0',
-        },
-        {
-          input: '11.1',
-        },
-        {
-          input: 'a11',
-        },
-        {
-          input: ' 11',
-        },
-        {
-          input: '+1',
-        },
-      ];
+    const INVALID_EXAMPLES: readonly InvalidExample[] = [
+      { description: 'throws for an empty string', input: '', expected: FORMAT_MESSAGE },
+      { description: 'throws for a space', input: ' ', expected: FORMAT_MESSAGE },
+      { description: 'throws for a letter', input: 'a', expected: FORMAT_MESSAGE },
+      { description: 'throws for a trailing letter', input: '11a', expected: FORMAT_MESSAGE },
+      { description: 'throws for a leading letter', input: 'a11', expected: FORMAT_MESSAGE },
+      { description: 'throws for a leading space', input: ' 11', expected: FORMAT_MESSAGE },
+      { description: 'throws for a plus sign', input: '+1', expected: FORMAT_MESSAGE },
+      { description: 'throws for a trailing point', input: '11.', expected: FORMAT_MESSAGE },
+      { description: 'throws for a zero fraction', input: '11.0', expected: FORMAT_MESSAGE },
+      { description: 'throws for a fraction', input: '11.1', expected: FORMAT_MESSAGE },
+      { description: 'throws for exponent notation', input: '1e5', expected: FORMAT_MESSAGE },
+      {
+        description: 'throws for an integer above the largest safe integer',
+        input: '9007199254740992',
+        expected: SAFE_INTEGER_MESSAGE,
+      },
+      {
+        description: 'throws for an integer below the smallest safe integer',
+        input: '-9007199254740992',
+        expected: SAFE_INTEGER_MESSAGE,
+      },
+      {
+        description: 'throws for an integer too large to be exact',
+        input: '99999999999999999999',
+        expected: SAFE_INTEGER_MESSAGE,
+      },
+    ];
 
-      for (const example of EXAMPLES) {
-        const description = JSON.stringify(example);
-        it(description, () => {
-          expect(() => parseIntegerOrThrow(example.input)).toThrow("'input' must be an integer");
-        });
-      }
+    for (const example of INVALID_EXAMPLES) {
+      const { description } = example;
+      it(description, () => {
+        expect(() => parseIntegerOrThrow(example.input)).toThrow(example.expected);
+      });
+    }
 
-      it('throws for a value that is not a string', () => {
+    interface NonStringExample {
+      readonly description: string;
+      readonly input: unknown;
+    }
+
+    const NON_STRING_EXAMPLES: readonly NonStringExample[] = [
+      { description: 'throws for a number', input: 5 },
+      { description: 'throws for an object', input: {} },
+      { description: 'throws for undefined', input: undefined },
+    ];
+
+    for (const example of NON_STRING_EXAMPLES) {
+      const { description } = example;
+      it(description, () => {
         expect(() =>
           parseIntegerOrThrow(
             // @ts-expect-error a JavaScript caller can pass a value that is not a string
-            5,
+            example.input,
           ),
         ).toThrow("'input' must be a string");
       });
-
-      it('throws for an integer too large to be exact', () => {
-        expect(() => parseIntegerOrThrow('99999999999999999999')).toThrow(
-          "'input' must parse to a safe integer",
-        );
-      });
-    });
+    }
   });
 });

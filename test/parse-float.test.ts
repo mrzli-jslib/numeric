@@ -2,131 +2,99 @@ import { describe, expect, it } from 'vitest';
 
 import { parseFloatOrThrow } from '../src/parse-float';
 
+const FORMAT_MESSAGE = "'input' must be a decimal number";
+
 describe('parse-float', () => {
   describe('parseFloatOrThrow()', () => {
-    describe('valid', () => {
-      interface Example {
-        readonly input: string;
-        readonly expected: number;
-      }
+    interface Example {
+      readonly description: string;
+      readonly input: string;
+      readonly expected: number;
+    }
 
-      const EXAMPLES: readonly Example[] = [
-        {
-          input: '0',
-          expected: 0,
-        },
-        {
-          input: '1',
-          expected: 1,
-        },
-        {
-          input: '5',
-          expected: 5,
-        },
-        {
-          input: '55',
-          expected: 55,
-        },
-        {
-          input: '-1',
-          expected: -1,
-        },
-        {
-          input: '-55',
-          expected: -55,
-        },
-        {
-          input: '1.0',
-          expected: 1,
-        },
-        {
-          input: '1.01',
-          expected: 1.01,
-        },
-        {
-          input: '-1.2',
-          expected: -1.2,
-        },
-      ];
+    const EXAMPLES: readonly Example[] = [
+      { description: 'parses zero', input: '0', expected: 0 },
+      { description: 'parses negative zero', input: '-0', expected: -0 },
+      { description: 'parses a one-digit integer', input: '5', expected: 5 },
+      { description: 'parses a two-digit integer', input: '55', expected: 55 },
+      { description: 'parses a negative integer', input: '-55', expected: -55 },
+      { description: 'parses a zero fraction', input: '1.0', expected: 1 },
+      { description: 'parses a fraction', input: '1.01', expected: 1.01 },
+      { description: 'parses a negative fraction', input: '-1.2', expected: -1.2 },
+      { description: 'parses a leading zero', input: '007', expected: 7 },
+      {
+        description: 'parses a very large number',
+        input: `1${'0'.repeat(308)}`,
+        expected: 1e308,
+      },
+    ];
 
-      for (const example of EXAMPLES) {
-        const description = JSON.stringify(example);
-        it(description, () => {
-          expect(parseFloatOrThrow(example.input)).toEqual(example.expected);
-        });
-      }
-    });
+    for (const example of EXAMPLES) {
+      const { description } = example;
+      it(description, () => {
+        expect(parseFloatOrThrow(example.input)).toBe(example.expected);
+      });
+    }
 
-    describe('throws', () => {
-      interface Example {
-        readonly input: string;
-      }
+    interface InvalidExample {
+      readonly description: string;
+      readonly input: string;
+      readonly expected: string;
+    }
 
-      const EXAMPLES: readonly Example[] = [
-        {
-          input: '',
-        },
-        {
-          input: ' ',
-        },
-        {
-          input: 'a',
-        },
-        {
-          input: '11a',
-        },
-        {
-          input: '11.',
-        },
-        {
-          input: 'a11',
-        },
-        {
-          input: ' 11',
-        },
-        {
-          input: '+1',
-        },
-        {
-          input: '1.',
-        },
-        {
-          input: '-1.',
-        },
-        {
-          input: '1e5',
-        },
-        {
-          input: '1,2',
-        },
-        {
-          input: '1.2.3',
-        },
-      ];
+    const INVALID_EXAMPLES: readonly InvalidExample[] = [
+      { description: 'throws for an empty string', input: '', expected: FORMAT_MESSAGE },
+      { description: 'throws for a space', input: ' ', expected: FORMAT_MESSAGE },
+      { description: 'throws for a letter', input: 'a', expected: FORMAT_MESSAGE },
+      { description: 'throws for a trailing letter', input: '11a', expected: FORMAT_MESSAGE },
+      { description: 'throws for a leading letter', input: 'a11', expected: FORMAT_MESSAGE },
+      { description: 'throws for a leading space', input: ' 11', expected: FORMAT_MESSAGE },
+      { description: 'throws for a plus sign', input: '+1', expected: FORMAT_MESSAGE },
+      { description: 'throws for a trailing point', input: '1.', expected: FORMAT_MESSAGE },
+      {
+        description: 'throws for a negative number with a trailing point',
+        input: '-1.',
+        expected: FORMAT_MESSAGE,
+      },
+      { description: 'throws for a leading point', input: '.12', expected: FORMAT_MESSAGE },
+      { description: 'throws for exponent notation', input: '1e5', expected: FORMAT_MESSAGE },
+      { description: 'throws for a decimal comma', input: '1,2', expected: FORMAT_MESSAGE },
+      { description: 'throws for two points', input: '1.2.3', expected: FORMAT_MESSAGE },
+      {
+        description: 'throws for a number too large to be finite',
+        input: '1'.repeat(400),
+        expected: "'input' must parse to a finite number",
+      },
+    ];
 
-      for (const example of EXAMPLES) {
-        const description = JSON.stringify(example);
-        it(description, () => {
-          expect(() => parseFloatOrThrow(example.input)).toThrow(
-            "'input' must be a decimal number",
-          );
-        });
-      }
+    for (const example of INVALID_EXAMPLES) {
+      const { description } = example;
+      it(description, () => {
+        expect(() => parseFloatOrThrow(example.input)).toThrow(example.expected);
+      });
+    }
 
-      it('throws for a value that is not a string', () => {
+    interface NonStringExample {
+      readonly description: string;
+      readonly input: unknown;
+    }
+
+    const NON_STRING_EXAMPLES: readonly NonStringExample[] = [
+      { description: 'throws for a number', input: 5 },
+      { description: 'throws for an object', input: {} },
+      { description: 'throws for undefined', input: undefined },
+    ];
+
+    for (const example of NON_STRING_EXAMPLES) {
+      const { description } = example;
+      it(description, () => {
         expect(() =>
           parseFloatOrThrow(
             // @ts-expect-error a JavaScript caller can pass a value that is not a string
-            5,
+            example.input,
           ),
         ).toThrow("'input' must be a string");
       });
-
-      it('throws for a number too large to be finite', () => {
-        expect(() => parseFloatOrThrow('1'.repeat(400))).toThrow(
-          "'input' must parse to a finite number",
-        );
-      });
-    });
+    }
   });
 });

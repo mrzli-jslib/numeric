@@ -2,121 +2,155 @@ import { describe, expect, it } from 'vitest';
 
 import { round } from '../src/round';
 
+const PRECISION_MESSAGE = "'precision' must be an integer from -308 to 308";
+
 describe('round', () => {
   describe('round()', () => {
-    interface Example {
-      readonly input: {
-        readonly value: number;
-        readonly precision: number;
-      };
-      readonly expected: number;
-    }
+    describe('without precision', () => {
+      interface Example {
+        readonly description: string;
+        readonly input: number;
+        readonly expected: number;
+      }
 
-    const EXAMPLES: readonly Example[] = [
-      {
-        input: {
-          value: 0,
-          precision: 0,
+      const EXAMPLES: readonly Example[] = [
+        { description: 'rounds down to an integer', input: 1.234, expected: 1 },
+        { description: 'rounds up to an integer', input: 1.7, expected: 2 },
+        { description: 'rounds a positive half up', input: 2.5, expected: 3 },
+        { description: 'rounds a negative half toward zero', input: -2.5, expected: -2 },
+        {
+          description: 'keeps negative zero for a small negative value',
+          input: -0.4,
+          expected: -0,
         },
-        expected: 0,
-      },
-      {
-        input: {
-          value: 1,
-          precision: 0,
-        },
-        expected: 1,
-      },
-      {
-        input: {
-          value: 0.1,
-          precision: 0,
-        },
-        expected: 0,
-      },
-      {
-        input: {
-          value: 0.5,
-          precision: 0,
-        },
-        expected: 1,
-      },
-      {
-        input: {
-          value: 1.234,
-          precision: 0,
-        },
-        expected: 1,
-      },
-      {
-        input: {
-          value: 1.234,
-          precision: 1,
-        },
-        expected: 1.2,
-      },
-      {
-        input: {
-          value: 1.234,
-          precision: 2,
-        },
-        expected: 1.23,
-      },
-      {
-        input: {
-          value: 1.236,
-          precision: 2,
-        },
-        expected: 1.24,
-      },
-      {
-        input: {
-          value: -1.236,
-          precision: 2,
-        },
-        expected: -1.24,
-      },
-      {
-        input: {
-          value: -1.234,
-          precision: 2,
-        },
-        expected: -1.23,
-      },
-      {
-        input: {
-          value: -1.234,
-          precision: 0,
-        },
-        expected: -1,
-      },
-      {
-        input: {
-          value: -0.5,
-          precision: 0,
-        },
-        expected: -0,
-      },
-    ];
+        { description: 'returns an integer unchanged', input: 15, expected: 15 },
+      ];
 
-    for (const example of EXAMPLES) {
-      const description = JSON.stringify(example);
-      it(description, () => {
-        const actual = round(example.input.value, example.input.precision);
-        expect(actual).toEqual(example.expected);
-      });
-    }
-
-    it('throws when precision is not an integer', () => {
-      expect(() => round(1, 0.5)).toThrow("'precision' must be an integer from -308 to 308");
+      for (const example of EXAMPLES) {
+        const { description } = example;
+        it(description, () => {
+          expect(round(example.input)).toBe(example.expected);
+        });
+      }
     });
 
-    it('throws when precision is out of range', () => {
-      expect(() => round(1, 309)).toThrow("'precision' must be an integer from -308 to 308");
+    describe('with precision', () => {
+      interface Example {
+        readonly description: string;
+        readonly input: {
+          readonly value: number;
+          readonly precision: number;
+        };
+        readonly expected: number;
+      }
+
+      const EXAMPLES: readonly Example[] = [
+        {
+          description: 'rounds to an integer with zero precision',
+          input: { value: 1.234, precision: 0 },
+          expected: 1,
+        },
+        {
+          description: 'rounds to one decimal place',
+          input: { value: 1.234, precision: 1 },
+          expected: 1.2,
+        },
+        {
+          description: 'rounds down to two decimal places',
+          input: { value: 1.234, precision: 2 },
+          expected: 1.23,
+        },
+        {
+          description: 'rounds up to two decimal places',
+          input: { value: 1.236, precision: 2 },
+          expected: 1.24,
+        },
+        {
+          description: 'rounds a negative value away from zero',
+          input: { value: -1.236, precision: 2 },
+          expected: -1.24,
+        },
+        {
+          description: 'rounds a negative value toward zero',
+          input: { value: -1.234, precision: 2 },
+          expected: -1.23,
+        },
+        {
+          description: 'rounds a positive half up',
+          input: { value: 0.125, precision: 2 },
+          expected: 0.13,
+        },
+        {
+          description: 'rounds a negative half toward zero',
+          input: { value: -0.125, precision: 2 },
+          expected: -0.12,
+        },
+        {
+          description: 'rounds to tens with a negative precision',
+          input: { value: 15, precision: -1 },
+          expected: 20,
+        },
+        {
+          description: 'rounds to hundreds with a negative precision',
+          input: { value: 1234, precision: -2 },
+          expected: 1200,
+        },
+        {
+          description: 'accepts the lowest precision',
+          input: { value: 1e308, precision: -308 },
+          expected: 1e308,
+        },
+        {
+          description: 'keeps negative zero',
+          input: { value: -0, precision: 2 },
+          expected: -0,
+        },
+        {
+          description: 'returns a value too large to scale unchanged',
+          input: { value: 1e300, precision: 10 },
+          expected: 1e300,
+        },
+        {
+          description: 'returns the largest number unchanged',
+          input: { value: Number.MAX_VALUE, precision: 0 },
+          expected: Number.MAX_VALUE,
+        },
+        {
+          description: 'returns infinity unchanged',
+          input: { value: Number.POSITIVE_INFINITY, precision: 2 },
+          expected: Number.POSITIVE_INFINITY,
+        },
+      ];
+
+      for (const example of EXAMPLES) {
+        const { description } = example;
+        it(description, () => {
+          const { value, precision } = example.input;
+          expect(round(value, precision)).toBe(example.expected);
+        });
+      }
     });
 
-    it('returns a value too large to scale unchanged', () => {
-      expect(round(1e300, 10)).toBe(1e300);
+    describe('invalid precision', () => {
+      interface Example {
+        readonly description: string;
+        readonly input: number;
+      }
+
+      const EXAMPLES: readonly Example[] = [
+        { description: 'throws for a fractional precision', input: 0.5 },
+        { description: 'throws for a precision above the range', input: 309 },
+        { description: 'throws for a precision below the range', input: -309 },
+        { description: 'throws for a NaN precision', input: Number.NaN },
+        { description: 'throws for an infinite precision', input: Number.POSITIVE_INFINITY },
+      ];
+
+      for (const example of EXAMPLES) {
+        const { description } = example;
+        it(description, () => {
+          expect(() => round(1, example.input)).toThrow(PRECISION_MESSAGE);
+        });
+      }
     });
   });
 });
