@@ -5,5 +5,10 @@ export default defineConfig({
     typecheck: {
       enabled: true,
     },
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts'],
+      reporter: ['text'],
+    },
   },
 });
