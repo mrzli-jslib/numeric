@@ -2,7 +2,8 @@ import { formatValue } from './format-value';
 
 const FLOAT_REGEX = /^-?\d+(?:\.\d+)?$/;
 
-type FloatFailure = 'not-string' | 'not-decimal' | 'not-finite';
+const FLOAT_FAILURES = ['not-string', 'not-decimal', 'not-finite'] as const;
+type FloatFailure = (typeof FLOAT_FAILURES)[number];
 
 const REQUIREMENTS: Readonly<Record<FloatFailure, string>> = {
   'not-string': 'be a string',
@@ -19,7 +20,7 @@ const REQUIREMENTS: Readonly<Record<FloatFailure, string>> = {
  * a user typed.
  */
 export function parseFloatOrThrow(input: string): number {
-  const result = parseDecimal(input);
+  const result = parseFloatResult(input);
   if (typeof result === 'number') {
     return result;
   }
@@ -32,11 +33,11 @@ export function parseFloatOrThrow(input: string): number {
  * when the input is invalid.
  */
 export function parseFloatOrUndefined(input: string): number | undefined {
-  const result = parseDecimal(input);
+  const result = parseFloatResult(input);
   return typeof result === 'number' ? result : undefined;
 }
 
-function parseDecimal(input: string): number | FloatFailure {
+function parseFloatResult(input: string): number | FloatFailure {
   if (typeof input !== 'string') {
     return 'not-string';
   }

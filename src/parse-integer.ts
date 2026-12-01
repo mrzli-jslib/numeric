@@ -2,7 +2,8 @@ import { formatValue } from './format-value';
 
 const INTEGER_REGEX = /^-?\d+$/;
 
-type IntegerFailure = 'not-string' | 'not-integer' | 'not-safe';
+const INTEGER_FAILURES = ['not-string', 'not-integer', 'not-safe'] as const;
+type IntegerFailure = (typeof INTEGER_FAILURES)[number];
 
 const REQUIREMENTS: Readonly<Record<IntegerFailure, string>> = {
   'not-string': 'be a string',
@@ -19,7 +20,7 @@ const REQUIREMENTS: Readonly<Record<IntegerFailure, string>> = {
  * text a user typed.
  */
 export function parseIntegerOrThrow(input: string): number {
-  const result = parseInteger(input);
+  const result = parseIntegerResult(input);
   if (typeof result === 'number') {
     return result;
   }
@@ -32,11 +33,11 @@ export function parseIntegerOrThrow(input: string): number {
  * throwing when the input is invalid.
  */
 export function parseIntegerOrUndefined(input: string): number | undefined {
-  const result = parseInteger(input);
+  const result = parseIntegerResult(input);
   return typeof result === 'number' ? result : undefined;
 }
 
-function parseInteger(input: string): number | IntegerFailure {
+function parseIntegerResult(input: string): number | IntegerFailure {
   if (typeof input !== 'string') {
     return 'not-string';
   }
