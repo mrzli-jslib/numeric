@@ -128,9 +128,21 @@ describe('parse-float', () => {
       }
 
       const NON_STRING_EXAMPLES: readonly NonStringExample[] = [
-        { description: 'throws for a number', input: 5, expected: '5' },
-        { description: 'throws for an object', input: {}, expected: '{}' },
-        { description: 'throws for undefined', input: undefined, expected: 'undefined' },
+        {
+          description: 'throws for a number',
+          input: 5,
+          expected: "'input' must be a string, got 5",
+        },
+        {
+          description: 'throws for an object',
+          input: {},
+          expected: "'input' must be a string, got {}",
+        },
+        {
+          description: 'throws for undefined',
+          input: undefined,
+          expected: "'input' must be a string, got undefined",
+        },
       ];
 
       for (const example of NON_STRING_EXAMPLES) {
@@ -142,7 +154,7 @@ describe('parse-float', () => {
               example.input,
             );
           };
-          expect(call).toThrow(new Error(`'input' must be a string, got ${example.expected}`));
+          expect(call).toThrow(new Error(example.expected));
         });
       }
     });
