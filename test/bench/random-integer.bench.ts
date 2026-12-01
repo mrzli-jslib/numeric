@@ -12,8 +12,11 @@ describe('random-integer', () => {
       await bench.compare(
         bench('randomInteger', () => randomIntegerLocal(input.min, input.max)),
         // The baseline reads the same randomness the library does.
-        bench('bare formula', () =>
-          Math.floor(Math.random() * (input.max - input.min + 1)) + input.min),
+        bench('bare formula', () => {
+          // oxlint-disable-next-line no-restricted-properties
+          const random = Math.random();
+          return Math.floor(random * (input.max - input.min + 1)) + input.min;
+        }),
       );
     });
   });
