@@ -22,12 +22,12 @@
       {
         "object": "Math",
         "property": "random",
-        "message": "Do not read Math.random directly. Effects come from the caller, per the conventions."
+        "message": "Do not read Math.random directly. Effects come from the caller: see docs/conventions/shared/code-style.md."
       },
       {
         "object": "Date",
         "property": "now",
-        "message": "Do not read Date.now directly. Effects come from the caller, per the conventions."
+        "message": "Do not read Date.now directly. Effects come from the caller: see docs/conventions/shared/code-style.md."
       }
     ],
     "typescript/consistent-type-definitions": ["error", "interface"],
