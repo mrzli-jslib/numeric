@@ -16,7 +16,8 @@ its API.
 - The library is self-contained. Nothing in it depends on the meta repository
   or on sibling folders.
 - Bun is the package manager and runner, unless this file names an exception.
-- Ask before changing `bunfig.toml`.
+- Ask before changing `bunfig.toml`. It sets how dependencies are installed:
+  exact versions and a minimum release age.
 - Work in progress goes in `.scratch/`. Transient files go in
   `.scratch/temp/`, which Git ignores. Potential work goes in
   `.scratch/backlog.md`.
@@ -34,4 +35,5 @@ its API.
   README documents.
 - `randomInteger` reads `Math.random` itself, as an exception to the shared
   rule that effects come from the caller: it is the library's source of
-  randomness, and callers don't pass one in.
+  randomness, and callers don't pass one in. The lint ban on `Math.random` is
+  disabled for that line. Its tests stub `Math.random` with `vi.spyOn`.
