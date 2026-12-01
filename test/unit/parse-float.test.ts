@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseFloatOrThrow } from '../../src/parse-float';
+import { parseFloatOrThrow, parseFloatOrUndefined } from '../../src/parse-float';
 
 const FORMAT_MESSAGE = "'input' must be a decimal number";
 
@@ -155,6 +155,93 @@ describe('parse-float', () => {
             );
           };
           expect(call).toThrow(new Error(example.expected));
+        });
+      }
+    });
+  });
+
+  describe('parseFloatOrUndefined()', () => {
+    describe('valid', () => {
+      interface Example {
+        readonly description: string;
+        readonly input: string;
+        readonly expected: number;
+      }
+
+      const EXAMPLES: readonly Example[] = [
+        { description: 'parses zero', input: '0', expected: 0 },
+        { description: 'parses negative zero', input: '-0', expected: -0 },
+        { description: 'parses a negative integer', input: '-55', expected: -55 },
+        { description: 'parses a zero fraction', input: '1.0', expected: 1 },
+        { description: 'parses a fraction', input: '1.01', expected: 1.01 },
+        { description: 'parses a negative fraction', input: '-1.2', expected: -1.2 },
+        { description: 'parses a leading zero', input: '007', expected: 7 },
+        {
+          description: 'parses a very large number',
+          input: `1${'0'.repeat(308)}`,
+          expected: 1e308,
+        },
+      ];
+
+      for (const example of EXAMPLES) {
+        const { description } = example;
+        it(description, () => {
+          const actual = parseFloatOrUndefined(example.input);
+          expect(actual).toBe(example.expected);
+        });
+      }
+    });
+
+    describe('undefined', () => {
+      interface InvalidExample {
+        readonly description: string;
+        readonly input: string;
+      }
+
+      const INVALID_EXAMPLES: readonly InvalidExample[] = [
+        { description: 'returns undefined for an empty string', input: '' },
+        { description: 'returns undefined for a letter', input: 'a' },
+        { description: 'returns undefined for a trailing letter', input: '12abc' },
+        { description: 'returns undefined for a leading space', input: ' 11' },
+        { description: 'returns undefined for a plus sign', input: '+1' },
+        { description: 'returns undefined for a trailing point', input: '5.' },
+        { description: 'returns undefined for a leading point', input: '.5' },
+        { description: 'returns undefined for exponent notation', input: '1e5' },
+        { description: 'returns undefined for a decimal comma', input: '1,2' },
+        { description: 'returns undefined for two points', input: '1.2.3' },
+        {
+          description: 'returns undefined for a number too large to be finite',
+          input: '1'.repeat(400),
+        },
+      ];
+
+      for (const example of INVALID_EXAMPLES) {
+        const { description } = example;
+        it(description, () => {
+          const actual = parseFloatOrUndefined(example.input);
+          expect(actual).toBeUndefined();
+        });
+      }
+
+      interface NonStringExample {
+        readonly description: string;
+        readonly input: unknown;
+      }
+
+      const NON_STRING_EXAMPLES: readonly NonStringExample[] = [
+        { description: 'returns undefined for a number', input: 5 },
+        { description: 'returns undefined for an object', input: {} },
+        { description: 'returns undefined for undefined', input: undefined },
+      ];
+
+      for (const example of NON_STRING_EXAMPLES) {
+        const { description } = example;
+        it(description, () => {
+          const actual = parseFloatOrUndefined(
+            // @ts-expect-error a JavaScript caller can pass a value that is not a string
+            example.input,
+          );
+          expect(actual).toBeUndefined();
         });
       }
     });
