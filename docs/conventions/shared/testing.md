@@ -52,8 +52,11 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
   `const clampLocal = clamp;`, and time that. Vitest's module runner turns
   imports into getters, and calling through them adds overhead to the timed
   loop and triggers a warning.
-- Keep Vitest's defaults for the time budget and iterations unless a
-  benchmark needs more resolution.
+- Run each benchmark only as long as a stable measurement needs, which for
+  small functions is a fraction of a second. Pass the `time` and
+  `warmupTime` options, in milliseconds, as the last argument of
+  `bench.compare()`, from one shared constant in `test/bench/`, and raise them
+  only for a benchmark whose error margin (`rme`) stays high.
 
 ## What a test covers
 
