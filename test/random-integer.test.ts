@@ -103,47 +103,47 @@ describe('random-integer', () => {
       {
         description: 'throws when min is greater than max',
         input: { min: 10, max: 0 },
-        expected: "'min' must be less than or equal to 'max'",
+        expected: "'min' must be less than or equal to 'max', got 10 and 0",
       },
       {
         description: 'throws when min is fractional',
         input: { min: 0.5, max: 10 },
-        expected: "'min' must be a safe integer",
+        expected: "'min' must be a safe integer, got 0.5",
       },
       {
         description: 'throws when min is NaN',
         input: { min: Number.NaN, max: 10 },
-        expected: "'min' must be a safe integer",
+        expected: "'min' must be a safe integer, got NaN",
       },
       {
         description: 'throws when min is infinite',
         input: { min: Number.NEGATIVE_INFINITY, max: 10 },
-        expected: "'min' must be a safe integer",
+        expected: "'min' must be a safe integer, got -Infinity",
       },
       {
         description: 'throws when min is below the smallest safe integer',
         input: { min: -(2 ** 53), max: 10 },
-        expected: "'min' must be a safe integer",
+        expected: "'min' must be a safe integer, got -9007199254740992",
       },
       {
         description: 'throws when max is NaN',
         input: { min: 0, max: Number.NaN },
-        expected: "'max' must be a safe integer",
+        expected: "'max' must be a safe integer, got NaN",
       },
       {
         description: 'throws when max is fractional',
         input: { min: 0, max: 9.5 },
-        expected: "'max' must be a safe integer",
+        expected: "'max' must be a safe integer, got 9.5",
       },
       {
         description: 'throws when max is infinite',
         input: { min: 0, max: Number.POSITIVE_INFINITY },
-        expected: "'max' must be a safe integer",
+        expected: "'max' must be a safe integer, got Infinity",
       },
       {
         description: 'throws when max is above the largest safe integer',
         input: { min: 0, max: 2 ** 53 },
-        expected: "'max' must be a safe integer",
+        expected: "'max' must be a safe integer, got 9007199254740992",
       },
     ];
 
@@ -151,7 +151,7 @@ describe('random-integer', () => {
       const { description } = example;
       it(description, () => {
         const { min, max } = example.input;
-        expect(() => randomInteger(min, max)).toThrow(example.expected);
+        expect(() => randomInteger(min, max)).toThrow(new Error(example.expected));
       });
     }
   });

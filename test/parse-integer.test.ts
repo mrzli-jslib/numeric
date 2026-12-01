@@ -46,50 +46,87 @@ describe('parse-integer', () => {
     }
 
     const INVALID_EXAMPLES: readonly InvalidExample[] = [
-      { description: 'throws for an empty string', input: '', expected: FORMAT_MESSAGE },
-      { description: 'throws for a space', input: ' ', expected: FORMAT_MESSAGE },
-      { description: 'throws for a letter', input: 'a', expected: FORMAT_MESSAGE },
-      { description: 'throws for a trailing letter', input: '11a', expected: FORMAT_MESSAGE },
-      { description: 'throws for a leading letter', input: 'a11', expected: FORMAT_MESSAGE },
-      { description: 'throws for a leading space', input: ' 11', expected: FORMAT_MESSAGE },
-      { description: 'throws for a plus sign', input: '+1', expected: FORMAT_MESSAGE },
-      { description: 'throws for a trailing point', input: '11.', expected: FORMAT_MESSAGE },
-      { description: 'throws for a zero fraction', input: '11.0', expected: FORMAT_MESSAGE },
-      { description: 'throws for a fraction', input: '11.1', expected: FORMAT_MESSAGE },
-      { description: 'throws for exponent notation', input: '1e5', expected: FORMAT_MESSAGE },
+      {
+        description: 'throws for an empty string',
+        input: '',
+        expected: `${FORMAT_MESSAGE}, got ''`,
+      },
+      { description: 'throws for a space', input: ' ', expected: `${FORMAT_MESSAGE}, got ' '` },
+      { description: 'throws for a letter', input: 'a', expected: `${FORMAT_MESSAGE}, got 'a'` },
+      {
+        description: 'throws for a trailing letter',
+        input: '11a',
+        expected: `${FORMAT_MESSAGE}, got '11a'`,
+      },
+      {
+        description: 'throws for a leading letter',
+        input: 'a11',
+        expected: `${FORMAT_MESSAGE}, got 'a11'`,
+      },
+      {
+        description: 'throws for a leading space',
+        input: ' 11',
+        expected: `${FORMAT_MESSAGE}, got ' 11'`,
+      },
+      {
+        description: 'throws for a plus sign',
+        input: '+1',
+        expected: `${FORMAT_MESSAGE}, got '+1'`,
+      },
+      {
+        description: 'throws for a trailing point',
+        input: '11.',
+        expected: `${FORMAT_MESSAGE}, got '11.'`,
+      },
+      {
+        description: 'throws for a zero fraction',
+        input: '11.0',
+        expected: `${FORMAT_MESSAGE}, got '11.0'`,
+      },
+      {
+        description: 'throws for a fraction',
+        input: '11.1',
+        expected: `${FORMAT_MESSAGE}, got '11.1'`,
+      },
+      {
+        description: 'throws for exponent notation',
+        input: '1e5',
+        expected: `${FORMAT_MESSAGE}, got '1e5'`,
+      },
       {
         description: 'throws for an integer above the largest safe integer',
         input: '9007199254740992',
-        expected: SAFE_INTEGER_MESSAGE,
+        expected: `${SAFE_INTEGER_MESSAGE}, got '9007199254740992'`,
       },
       {
         description: 'throws for an integer below the smallest safe integer',
         input: '-9007199254740992',
-        expected: SAFE_INTEGER_MESSAGE,
+        expected: `${SAFE_INTEGER_MESSAGE}, got '-9007199254740992'`,
       },
       {
         description: 'throws for an integer too large to be exact',
         input: '99999999999999999999',
-        expected: SAFE_INTEGER_MESSAGE,
+        expected: `${SAFE_INTEGER_MESSAGE}, got '99999999999999999999'`,
       },
     ];
 
     for (const example of INVALID_EXAMPLES) {
       const { description } = example;
       it(description, () => {
-        expect(() => parseIntegerOrThrow(example.input)).toThrow(example.expected);
+        expect(() => parseIntegerOrThrow(example.input)).toThrow(new Error(example.expected));
       });
     }
 
     interface NonStringExample {
       readonly description: string;
       readonly input: unknown;
+      readonly received: string;
     }
 
     const NON_STRING_EXAMPLES: readonly NonStringExample[] = [
-      { description: 'throws for a number', input: 5 },
-      { description: 'throws for an object', input: {} },
-      { description: 'throws for undefined', input: undefined },
+      { description: 'throws for a number', input: 5, received: '5' },
+      { description: 'throws for an object', input: {}, received: '{}' },
+      { description: 'throws for undefined', input: undefined, received: 'undefined' },
     ];
 
     for (const example of NON_STRING_EXAMPLES) {
@@ -100,7 +137,7 @@ describe('parse-integer', () => {
             // @ts-expect-error a JavaScript caller can pass a value that is not a string
             example.input,
           ),
-        ).toThrow("'input' must be a string");
+        ).toThrow(new Error(`'input' must be a string, got ${example.received}`));
       });
     }
   });

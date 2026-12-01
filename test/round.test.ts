@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { round } from '../src/round';
 
-const PRECISION_MESSAGE = "'precision' must be an integer from -308 to 308";
+const PRECISION_MESSAGE = "'precision' must be an integer from -308 to 308, got";
 
 describe('round', () => {
   describe('round()', () => {
@@ -145,20 +145,27 @@ describe('round', () => {
       interface Example {
         readonly description: string;
         readonly input: number;
+        readonly received: string;
       }
 
       const EXAMPLES: readonly Example[] = [
-        { description: 'throws for a fractional precision', input: 0.5 },
-        { description: 'throws for a precision above the range', input: 309 },
-        { description: 'throws for a precision below the range', input: -309 },
-        { description: 'throws for a NaN precision', input: Number.NaN },
-        { description: 'throws for an infinite precision', input: Number.POSITIVE_INFINITY },
+        { description: 'throws for a fractional precision', input: 0.5, received: '0.5' },
+        { description: 'throws for a precision above the range', input: 309, received: '309' },
+        { description: 'throws for a precision below the range', input: -309, received: '-309' },
+        { description: 'throws for a NaN precision', input: Number.NaN, received: 'NaN' },
+        {
+          description: 'throws for an infinite precision',
+          input: Number.POSITIVE_INFINITY,
+          received: 'Infinity',
+        },
       ];
 
       for (const example of EXAMPLES) {
         const { description } = example;
         it(description, () => {
-          expect(() => round(1, example.input)).toThrow(PRECISION_MESSAGE);
+          expect(() => round(1, example.input)).toThrow(
+            new Error(`${PRECISION_MESSAGE} ${example.received}`),
+          );
         });
       }
     });

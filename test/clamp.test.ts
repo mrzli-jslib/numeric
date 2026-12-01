@@ -82,17 +82,17 @@ describe('clamp', () => {
       {
         description: 'throws when min is greater than max',
         input: { value: 5, min: 10, max: 0 },
-        expected: "'min' must be less than or equal to 'max'",
+        expected: "'min' must be less than or equal to 'max', got 10 and 0",
       },
       {
         description: 'throws when min is NaN',
         input: { value: 5, min: Number.NaN, max: 10 },
-        expected: "'min' must not be NaN",
+        expected: "'min' must not be NaN, got NaN",
       },
       {
         description: 'throws when max is NaN',
         input: { value: 5, min: 0, max: Number.NaN },
-        expected: "'max' must not be NaN",
+        expected: "'max' must not be NaN, got NaN",
       },
     ];
 
@@ -100,7 +100,7 @@ describe('clamp', () => {
       const { description } = example;
       it(description, () => {
         const { value, min, max } = example.input;
-        expect(() => clamp(value, min, max)).toThrow(example.expected);
+        expect(() => clamp(value, min, max)).toThrow(new Error(example.expected));
       });
     }
   });

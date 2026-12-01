@@ -7,8 +7,8 @@ interface PadInput {
   readonly minLength: number;
 }
 
-const VALUE_MESSAGE = "'value' must be a non-negative safe integer";
-const MIN_LENGTH_MESSAGE = "'minLength' must be a positive safe integer";
+const VALUE_MESSAGE = "'value' must be a non-negative safe integer, got";
+const MIN_LENGTH_MESSAGE = "'minLength' must be a positive safe integer, got";
 
 describe('pad', () => {
   describe('padNonNegativeIntegerWithZeros()', () => {
@@ -79,52 +79,52 @@ describe('pad', () => {
       {
         description: 'throws for a negative value',
         input: { value: -1, minLength: 3 },
-        expected: VALUE_MESSAGE,
+        expected: `${VALUE_MESSAGE} -1`,
       },
       {
         description: 'throws for a fractional value',
         input: { value: 1.2, minLength: 3 },
-        expected: VALUE_MESSAGE,
+        expected: `${VALUE_MESSAGE} 1.2`,
       },
       {
         description: 'throws for a NaN value',
         input: { value: Number.NaN, minLength: 3 },
-        expected: VALUE_MESSAGE,
+        expected: `${VALUE_MESSAGE} NaN`,
       },
       {
         description: 'throws for an infinite value',
         input: { value: Number.POSITIVE_INFINITY, minLength: 3 },
-        expected: VALUE_MESSAGE,
+        expected: `${VALUE_MESSAGE} Infinity`,
       },
       {
         description: 'throws for a value above the largest safe integer',
         input: { value: 2 ** 53, minLength: 3 },
-        expected: VALUE_MESSAGE,
+        expected: `${VALUE_MESSAGE} 9007199254740992`,
       },
       {
         description: 'throws for a value that would print in exponent notation',
         input: { value: 1e21, minLength: 3 },
-        expected: VALUE_MESSAGE,
+        expected: `${VALUE_MESSAGE} 1e+21`,
       },
       {
         description: 'throws for a zero minLength',
         input: { value: 1, minLength: 0 },
-        expected: MIN_LENGTH_MESSAGE,
+        expected: `${MIN_LENGTH_MESSAGE} 0`,
       },
       {
         description: 'throws for a negative minLength',
         input: { value: 1, minLength: -1 },
-        expected: MIN_LENGTH_MESSAGE,
+        expected: `${MIN_LENGTH_MESSAGE} -1`,
       },
       {
         description: 'throws for a fractional minLength',
         input: { value: 1, minLength: 5.2 },
-        expected: MIN_LENGTH_MESSAGE,
+        expected: `${MIN_LENGTH_MESSAGE} 5.2`,
       },
       {
         description: 'throws for an infinite minLength',
         input: { value: 1, minLength: Number.POSITIVE_INFINITY },
-        expected: MIN_LENGTH_MESSAGE,
+        expected: `${MIN_LENGTH_MESSAGE} Infinity`,
       },
     ];
 
@@ -132,7 +132,9 @@ describe('pad', () => {
       const { description } = example;
       it(description, () => {
         const { value, minLength } = example.input;
-        expect(() => padNonNegativeIntegerWithZeros(value, minLength)).toThrow(example.expected);
+        expect(() => padNonNegativeIntegerWithZeros(value, minLength)).toThrow(
+          new Error(example.expected),
+        );
       });
     }
   });
