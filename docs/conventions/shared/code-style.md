@@ -89,9 +89,9 @@ with these rules, unless the code departs from them for a clear reason.
 ## Names, files and order
 
 - Use no one-letter names, also for loop indexes, lambda parameters and type
-  parameters. Name a type parameter for what it holds, such as `TItem`.
-  Type parameters that are only positions, such as the steps of a `compose`,
-  are numbered: `T1`, `T2` and so on.
+  parameters. Name a type parameter `T` followed by what it holds, such as
+  `TItem`. Type parameters that are only positions, such as the steps of a
+  `compose`, are numbered: `T1`, `T2` and so on.
 - A rename renames everything named after the old name in the same change:
   locals, parameters, tests, docs and comments. Inside a library, a rename
   updates every use and leaves no alias behind. The exports of `src/index.ts`
