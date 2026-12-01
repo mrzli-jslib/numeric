@@ -59,7 +59,7 @@ describe('parse-float', () => {
 
     describe('throws', () => {
       interface Example {
-        readonly input: unknown;
+        readonly input: string;
       }
 
       const EXAMPLES: readonly Example[] = [
@@ -102,18 +102,23 @@ describe('parse-float', () => {
         {
           input: '1.2.3',
         },
-        {
-          input: {},
-        },
       ];
 
       for (const example of EXAMPLES) {
         const description = JSON.stringify(example);
         it(description, () => {
-          // @ts-expect-error the input is deliberately not always a string
           expect(() => parseFloatOrThrow(example.input)).toThrow('Value is not a valid number');
         });
       }
+
+      it('throws for a value that is not a string', () => {
+        expect(() =>
+          parseFloatOrThrow(
+            // @ts-expect-error a JavaScript caller can pass a value that is not a string
+            {},
+          ),
+        ).toThrow('Value is not a valid number');
+      });
     });
   });
 });

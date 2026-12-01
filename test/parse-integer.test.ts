@@ -47,7 +47,7 @@ describe('parse-integer', () => {
 
     describe('throws', () => {
       interface Example {
-        readonly input: unknown;
+        readonly input: string;
       }
 
       const EXAMPLES: readonly Example[] = [
@@ -81,18 +81,23 @@ describe('parse-integer', () => {
         {
           input: '+1',
         },
-        {
-          input: {},
-        },
       ];
 
       for (const example of EXAMPLES) {
         const description = JSON.stringify(example);
         it(description, () => {
-          // @ts-expect-error the input is deliberately not always a string
           expect(() => parseIntegerOrThrow(example.input)).toThrow('Value is not integer');
         });
       }
+
+      it('throws for a value that is not a string', () => {
+        expect(() =>
+          parseIntegerOrThrow(
+            // @ts-expect-error a JavaScript caller can pass a value that is not a string
+            {},
+          ),
+        ).toThrow('Value is not integer');
+      });
     });
   });
 });
