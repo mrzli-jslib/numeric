@@ -127,13 +127,13 @@ describe('parse-integer', () => {
       interface NonStringExample {
         readonly description: string;
         readonly input: unknown;
-        readonly received: string;
+        readonly expected: string;
       }
 
       const NON_STRING_EXAMPLES: readonly NonStringExample[] = [
-        { description: 'throws for a number', input: 5, received: '5' },
-        { description: 'throws for an object', input: {}, received: '{}' },
-        { description: 'throws for undefined', input: undefined, received: 'undefined' },
+        { description: 'throws for a number', input: 5, expected: '5' },
+        { description: 'throws for an object', input: {}, expected: '{}' },
+        { description: 'throws for undefined', input: undefined, expected: 'undefined' },
       ];
 
       for (const example of NON_STRING_EXAMPLES) {
@@ -145,7 +145,7 @@ describe('parse-integer', () => {
               example.input,
             );
           };
-          expect(call).toThrow(new Error(`'input' must be a string, got ${example.received}`));
+          expect(call).toThrow(new Error(`'input' must be a string, got ${example.expected}`));
         });
       }
     });

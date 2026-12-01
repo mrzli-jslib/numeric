@@ -5,15 +5,15 @@ import { describe, expect, it } from 'vitest';
 
 import { formatValue } from '../src/format-value';
 
-interface FormatCase {
-  readonly description: string;
-  readonly input: unknown;
-  readonly expected: string;
-}
-
 describe('format-value', () => {
   describe('formatValue()', () => {
-    const cases: readonly FormatCase[] = [
+    interface Example {
+      readonly description: string;
+      readonly input: unknown;
+      readonly expected: string;
+    }
+
+    const EXAMPLES: readonly Example[] = [
       { description: 'quotes a string', input: 'multiply', expected: '"multiply"' },
       { description: 'shows a number', input: 42, expected: '42' },
       { description: 'shows a bigint', input: 10n, expected: '10' },
@@ -27,7 +27,7 @@ describe('format-value', () => {
       { description: 'shows a function as a placeholder', input: () => 1, expected: '[function]' },
     ];
 
-    for (const { description, input, expected } of cases) {
+    for (const { description, input, expected } of EXAMPLES) {
       it(description, () => {
         const actual = formatValue(input);
         expect(actual).toBe(expected);

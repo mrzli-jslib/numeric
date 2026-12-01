@@ -149,18 +149,18 @@ describe('round', () => {
       interface Example {
         readonly description: string;
         readonly input: number;
-        readonly received: string;
+        readonly expected: string;
       }
 
       const EXAMPLES: readonly Example[] = [
-        { description: 'throws for a fractional precision', input: 0.5, received: '0.5' },
-        { description: 'throws for a precision above the range', input: 309, received: '309' },
-        { description: 'throws for a precision below the range', input: -309, received: '-309' },
-        { description: 'throws for a NaN precision', input: Number.NaN, received: 'NaN' },
+        { description: 'throws for a fractional precision', input: 0.5, expected: '0.5' },
+        { description: 'throws for a precision above the range', input: 309, expected: '309' },
+        { description: 'throws for a precision below the range', input: -309, expected: '-309' },
+        { description: 'throws for a NaN precision', input: Number.NaN, expected: 'NaN' },
         {
           description: 'throws for an infinite precision',
           input: Number.POSITIVE_INFINITY,
-          received: 'Infinity',
+          expected: 'Infinity',
         },
       ];
 
@@ -170,7 +170,7 @@ describe('round', () => {
           const call = () => {
             round(1, example.input);
           };
-          expect(call).toThrow(new Error(`${PRECISION_MESSAGE} ${example.received}`));
+          expect(call).toThrow(new Error(`${PRECISION_MESSAGE} ${example.expected}`));
         });
       }
     });
