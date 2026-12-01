@@ -146,31 +146,47 @@ describe('round', () => {
     });
 
     describe('throws', () => {
-      interface Example {
+      interface InvalidExample {
         readonly description: string;
         readonly input: number;
         readonly expected: string;
       }
 
-      const EXAMPLES: readonly Example[] = [
-        { description: 'throws for a fractional precision', input: 0.5, expected: '0.5' },
-        { description: 'throws for a precision above the range', input: 309, expected: '309' },
-        { description: 'throws for a precision below the range', input: -309, expected: '-309' },
-        { description: 'throws for a NaN precision', input: Number.NaN, expected: 'NaN' },
+      const INVALID_EXAMPLES: readonly InvalidExample[] = [
+        {
+          description: 'throws for a fractional precision',
+          input: 0.5,
+          expected: `${PRECISION_MESSAGE} 0.5`,
+        },
+        {
+          description: 'throws for a precision above the range',
+          input: 309,
+          expected: `${PRECISION_MESSAGE} 309`,
+        },
+        {
+          description: 'throws for a precision below the range',
+          input: -309,
+          expected: `${PRECISION_MESSAGE} -309`,
+        },
+        {
+          description: 'throws for a NaN precision',
+          input: Number.NaN,
+          expected: `${PRECISION_MESSAGE} NaN`,
+        },
         {
           description: 'throws for an infinite precision',
           input: Number.POSITIVE_INFINITY,
-          expected: 'Infinity',
+          expected: `${PRECISION_MESSAGE} Infinity`,
         },
       ];
 
-      for (const example of EXAMPLES) {
+      for (const example of INVALID_EXAMPLES) {
         const { description } = example;
         it(description, () => {
           const call = () => {
             round(1, example.input);
           };
-          expect(call).toThrow(new Error(`${PRECISION_MESSAGE} ${example.expected}`));
+          expect(call).toThrow(new Error(example.expected));
         });
       }
     });
