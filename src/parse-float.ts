@@ -12,9 +12,8 @@ const REQUIREMENTS: Readonly<Record<FloatFailure, string>> = {
 };
 
 /**
- * Parses a decimal string, such as `"-12.5"`, to a number. Throws an `Error`
- * for anything else, such as `"12abc"`, `".5"`, `"5."`, `"1e5"`, a value that
- * is not a string, or a number too large to be finite.
+ * Parses a decimal string, such as `"-12.5"`, to a number. It accepts nothing
+ * else, so `"12abc"`, `".5"`, `"5."` and `"1e5"` are invalid.
  *
  * Use `parseFloatOrUndefined` where an invalid input is expected, such as text
  * a user typed.

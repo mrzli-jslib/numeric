@@ -13,8 +13,8 @@ const REQUIREMENTS: Readonly<Record<IntegerFailure, string>> = {
 
 /**
  * Parses a string of digits with an optional leading minus sign to a safe
- * integer. Throws an `Error` for anything else, such as `"12abc"`, `"5.0"`,
- * `"+5"`, a value that is not a string, or an integer outside the safe range.
+ * integer. It accepts nothing else, so `"12abc"`, `"5.0"` and `"+5"` are
+ * invalid.
  *
  * Use `parseIntegerOrUndefined` where an invalid input is expected, such as
  * text a user typed.
