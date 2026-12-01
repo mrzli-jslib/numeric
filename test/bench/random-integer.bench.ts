@@ -1,6 +1,7 @@
 import { describe, test } from 'vitest';
 
 import { randomInteger } from '../../src/random-integer';
+import { BENCH_OPTIONS } from './bench-options';
 
 // A local reference avoids the module runner's export getter overhead in the timed loop.
 const randomIntegerLocal = randomInteger;
@@ -17,6 +18,7 @@ describe('random-integer', () => {
           const random = Math.random();
           return Math.floor(random * (input.max - input.min + 1)) + input.min;
         }),
+        BENCH_OPTIONS,
       );
     });
   });

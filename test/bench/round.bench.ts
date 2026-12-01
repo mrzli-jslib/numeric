@@ -1,6 +1,7 @@
 import { describe, test } from 'vitest';
 
 import { round } from '../../src/round';
+import { BENCH_OPTIONS } from './bench-options';
 
 // A local reference avoids the module runner's export getter overhead in the timed loop.
 const roundLocal = round;
@@ -13,6 +14,7 @@ describe('round', () => {
         bench('round', () => roundLocal(input.value, input.precision)),
         bench('Math.round(value * 100) / 100', () =>
           Math.round(input.value * input.multiplier) / input.multiplier),
+        BENCH_OPTIONS,
       );
     });
   });
