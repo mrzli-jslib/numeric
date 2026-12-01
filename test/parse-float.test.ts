@@ -107,7 +107,9 @@ describe('parse-float', () => {
       for (const example of EXAMPLES) {
         const description = JSON.stringify(example);
         it(description, () => {
-          expect(() => parseFloatOrThrow(example.input)).toThrow('Value is not a valid number');
+          expect(() => parseFloatOrThrow(example.input)).toThrow(
+            "'input' must be a decimal number",
+          );
         });
       }
 

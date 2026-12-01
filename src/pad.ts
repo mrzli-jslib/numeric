@@ -1,11 +1,11 @@
-export function padNonNegativeIntWithZeroes(value: number, maxLength: number): string {
+export function padNonNegativeIntegerWithZeros(value: number, minLength: number): string {
   if (!Number.isSafeInteger(value) || value < 0) {
-    throw new Error("'value' must be an integer greater or equal to zero");
+    throw new Error("'value' must be a non-negative safe integer");
   }
 
-  if (!Number.isSafeInteger(maxLength) || maxLength <= 0) {
-    throw new Error("'maxLength' must be an positive greater than zero");
+  if (!Number.isSafeInteger(minLength) || minLength <= 0) {
+    throw new Error("'minLength' must be a positive safe integer");
   }
 
-  return value.toString().padStart(maxLength, '0');
+  return value.toString().padStart(minLength, '0');
 }

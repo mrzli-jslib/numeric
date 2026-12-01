@@ -65,14 +65,14 @@ parseIntegerOrThrow('15.2'); // throws
 parseIntegerOrThrow('+15'); // throws
 ```
 
-#### `padNonNegativeIntWithZeroes`
+#### `padNonNegativeIntegerWithZeros`
 
-Pads a non-negative integer with zeroes to the left, to the specified length. A value longer than the length is returned unpadded.
+Pads a non-negative integer with zeros on the left, to at least `minLength` characters. A value with more digits is returned unpadded.
 
 Throws if the value is not a non-negative integer, or if the length is not a positive integer.
 
 ```ts
-const output = padNonNegativeIntWithZeroes(15, 5);
+const output = padNonNegativeIntegerWithZeros(15, 5);
 console.log(output);
 // '00015'
 ```

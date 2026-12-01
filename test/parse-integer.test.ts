@@ -86,7 +86,7 @@ describe('parse-integer', () => {
       for (const example of EXAMPLES) {
         const description = JSON.stringify(example);
         it(description, () => {
-          expect(() => parseIntegerOrThrow(example.input)).toThrow('Value is not integer');
+          expect(() => parseIntegerOrThrow(example.input)).toThrow("'input' must be an integer");
         });
       }
 

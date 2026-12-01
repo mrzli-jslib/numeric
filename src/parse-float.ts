@@ -6,7 +6,7 @@ export function parseFloatOrThrow(input: string): number {
   }
 
   if (!FLOAT_REGEX.test(input)) {
-    throw new Error(`Value is not a valid number: '${input}'`);
+    throw new Error("'input' must be a decimal number");
   }
 
   const result = Number.parseFloat(input);

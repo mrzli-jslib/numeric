@@ -6,7 +6,7 @@ export function parseIntegerOrThrow(input: string): number {
   }
 
   if (!INTEGER_REGEX.test(input)) {
-    throw new Error(`Value is not integer: '${input}'`);
+    throw new Error("'input' must be an integer");
   }
 
   const result = Number.parseInt(input, 10);
