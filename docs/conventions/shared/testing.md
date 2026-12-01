@@ -8,9 +8,9 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
 - Tests are in `test/`, one file per source file, named after it:
   `src/parse-float.ts` is tested in `test/parse-float.test.ts`.
 - Code that exists only as types, such as type helpers, gets type tests with
-  Vitest's `expectTypeOf` in `test/<name>.test-d.ts`. Vitest checks them in
-  its typecheck mode, which the `test` script of a library with type tests
-  enables.
+  Vitest's `expectTypeOf` in `test/<name>.test-d.ts`. Every library runs
+  Vitest in its typecheck mode, enabled in `vitest.config.ts`, so `test`
+  checks them along with the other tests.
 - Code in `src/` gains no code, parameter, optional input or export that
   exists only for tests. Make it testable by passing in what it uses, such as
   a random number source.
