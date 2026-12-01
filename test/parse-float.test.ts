@@ -59,7 +59,7 @@ describe('parse-float', () => {
 
     describe('throws', () => {
       interface Example {
-        readonly input: string;
+        readonly input: unknown;
       }
 
       const EXAMPLES: readonly Example[] = [
@@ -103,13 +103,14 @@ describe('parse-float', () => {
           input: '1.2.3',
         },
         {
-          input: {} as string,
+          input: {},
         },
       ];
 
       for (const example of EXAMPLES) {
         const description = JSON.stringify(example);
         it(description, () => {
+          // @ts-expect-error the input is deliberately not always a string
           expect(() => parseFloatOrThrow(example.input)).toThrow('Value is not a valid number');
         });
       }
