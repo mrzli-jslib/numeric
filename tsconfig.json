@@ -1,12 +1,10 @@
 {
   "compilerOptions": {
-    "target": "esnext",
+    "target": "es2025",
     "lib": ["es2025"],
     "moduleDetection": "force",
     "module": "preserve",
     "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "types": [],
     "strict": true,
     "erasableSyntaxOnly": true,
     "noUncheckedIndexedAccess": true,
@@ -14,8 +12,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "declaration": true,
-    "emitDeclarationOnly": true,
-    "esModuleInterop": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
