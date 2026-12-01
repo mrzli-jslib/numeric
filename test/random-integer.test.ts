@@ -1,9 +1,95 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { randomInteger } from '../src/random-integer';
 
+// The largest number below 1 that Math.random can return.
+const LARGEST_RANDOM = 1 - 2 ** -53;
+
+interface RandomIntegerBounds {
+  readonly min: number;
+  readonly max: number;
+}
+
+function stubRandom(value: number): void {
+  vi.spyOn(Math, 'random').mockReturnValue(value);
+}
+
 describe('random-integer', () => {
   describe('randomInteger()', () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it('returns min when the random value is 0', () => {
+      stubRandom(0);
+      expect(randomInteger(10, 20)).toBe(10);
+    });
+
+    it('returns max when the random value is just below 1', () => {
+      stubRandom(LARGEST_RANDOM);
+      expect(randomInteger(10, 20)).toBe(20);
+    });
+
+    interface Example {
+      readonly description: string;
+      readonly input: {
+        readonly bounds: RandomIntegerBounds;
+        readonly random: number;
+      };
+      readonly expected: number;
+    }
+
+    const EXAMPLES: readonly Example[] = [
+      {
+        description: 'returns the middle of the range for 0.5',
+        input: { bounds: { min: 10, max: 20 }, random: 0.5 },
+        expected: 15,
+      },
+      {
+        description: 'returns min for a value inside its share of the range',
+        input: { bounds: { min: 10, max: 20 }, random: 0.09 },
+        expected: 10,
+      },
+      {
+        description: 'returns the next integer at the start of its share',
+        input: { bounds: { min: 10, max: 20 }, random: 0.1 },
+        expected: 11,
+      },
+      {
+        description: 'returns min of a negative range for 0',
+        input: { bounds: { min: -5, max: 5 }, random: 0 },
+        expected: -5,
+      },
+      {
+        description: 'returns max of a negative range just below 1',
+        input: { bounds: { min: -5, max: 5 }, random: LARGEST_RANDOM },
+        expected: 5,
+      },
+      {
+        description: 'returns the bound when min equals max',
+        input: { bounds: { min: 7, max: 7 }, random: LARGEST_RANDOM },
+        expected: 7,
+      },
+    ];
+
+    for (const example of EXAMPLES) {
+      const { description } = example;
+      it(description, () => {
+        const { bounds, random } = example.input;
+        stubRandom(random);
+        expect(randomInteger(bounds.min, bounds.max)).toBe(example.expected);
+      });
+    }
+
+    it('returns integers within the bounds with the real random source', () => {
+      const results = Array.from({ length: 10_000 }, () => randomInteger(-3, 3));
+      for (const result of results) {
+        expect(Number.isInteger(result)).toBe(true);
+        expect(result).toBeGreaterThanOrEqual(-3);
+        expect(result).toBeLessThanOrEqual(3);
+      }
+    });
+
     interface InvalidExample {
       readonly description: string;
       readonly input: {
