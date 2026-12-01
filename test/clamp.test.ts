@@ -87,5 +87,17 @@ describe('clamp', () => {
         expect(actual).toEqual(example.expected);
       });
     }
+
+    it('throws when min is greater than max', () => {
+      expect(() => clamp(5, 10, 0)).toThrow("'min' must be less than or equal to 'max'");
+    });
+
+    it('throws when min is NaN', () => {
+      expect(() => clamp(5, Number.NaN, 10)).toThrow("'min' must not be NaN");
+    });
+
+    it('throws when max is NaN', () => {
+      expect(() => clamp(5, 0, Number.NaN)).toThrow("'max' must not be NaN");
+    });
   });
 });
