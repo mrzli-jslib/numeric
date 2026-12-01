@@ -101,6 +101,16 @@ describe('round', () => {
           expected: 1e308,
         },
         {
+          description: 'accepts the highest precision',
+          input: { value: 1.5, precision: 308 },
+          expected: 1.5,
+        },
+        {
+          description: 'returns infinity for a value that rounds up past the largest number',
+          input: { value: Number.MAX_VALUE, precision: -308 },
+          expected: Number.POSITIVE_INFINITY,
+        },
+        {
           description: 'keeps negative zero',
           input: { value: -0, precision: 2 },
           expected: -0,

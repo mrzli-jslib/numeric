@@ -130,7 +130,7 @@ round(0.125, 2); // 0.13
 
 Floating-point limits apply. For example, `round(1.005, 2)` is `1`, because `1.005` is stored as a number slightly below it.
 
-A value too large to scale to the `precision` has no digits to round, and is returned unchanged.
+A value too large to scale to the `precision` has no digits to round, and is returned unchanged. A value that rounds up past `Number.MAX_VALUE` gives `Infinity`, as in `round(Number.MAX_VALUE, -308)`.
 
 Throws if `precision` is not an integer from `-308` to `308`.
 

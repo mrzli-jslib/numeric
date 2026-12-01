@@ -35,6 +35,16 @@ describe('random-integer', () => {
         expected: "'min' must be a safe integer",
       },
       {
+        description: 'throws when min is below the smallest safe integer',
+        input: { min: -(2 ** 53), max: 10 },
+        expected: "'min' must be a safe integer",
+      },
+      {
+        description: 'throws when max is NaN',
+        input: { min: 0, max: Number.NaN },
+        expected: "'max' must be a safe integer",
+      },
+      {
         description: 'throws when max is fractional',
         input: { min: 0, max: 9.5 },
         expected: "'max' must be a safe integer",
