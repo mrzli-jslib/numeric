@@ -38,7 +38,10 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
   benchmarked in `test/bench/parse-float.bench.ts`.
 - The `test:bench` script, `vitest bench`, runs them on demand. They have no
   thresholds and are not part of `verify`. Only a library with benchmarks has
-  the script.
+  the script. The script passes `--reporter=default`, because Vitest's
+  reporter for agents, which it picks in an agent's shell, prints no
+  benchmark tables. With it, `test:bench` prints the result tables. Run one
+  file with `bun run test:bench <name>`.
 - Every exported function gets a benchmark with typical inputs, in one
   `describe('functionName()')` under a `describe` named after the source
   file, as in tests.
@@ -56,7 +59,11 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
   small functions is a fraction of a second. Pass the `time` and
   `warmupTime` options, in milliseconds, as the last argument of
   `bench.compare()`, from one shared constant in `test/bench/`, and raise them
-  only for a benchmark whose error margin (`rme`) stays high.
+  only for a benchmark whose error margin (`rme`) stays high. Shorter times,
+  such as 5 ms or 1 ms, give unreliable results.
+- Read the results for large differences, such as a function many times
+  slower than its built-in. A difference under about 10% is noise between
+  runs.
 
 ## What a test covers
 
