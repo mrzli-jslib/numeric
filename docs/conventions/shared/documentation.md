@@ -33,7 +33,7 @@ Copied from the mrzli-jslib meta repository by `.meta/bin/dev sync-conventions`.
 ## JSDoc on exports
 
 Every public export, meaning everything that `src/index.ts` exports, has a
-JSDoc comment, so that editors show it on hover. The README stays the
+JSDoc comment, so that editors show it on hover. The README gives the
 overview. The comment says:
 
 - what the export does,
