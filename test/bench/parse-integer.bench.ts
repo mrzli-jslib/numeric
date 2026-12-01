@@ -28,5 +28,14 @@ describe('parse-integer', () => {
         BENCH_OPTIONS,
       );
     });
+
+    test('an invalid string', async ({ bench }) => {
+      const input = { text: '12abc' };
+      await bench.compare(
+        bench('parseIntegerOrUndefined', () => parseIntegerOrUndefinedLocal(input.text)),
+        bench('Number.parseInt', () => Number.parseInt(input.text, 10)),
+        BENCH_OPTIONS,
+      );
+    });
   });
 });

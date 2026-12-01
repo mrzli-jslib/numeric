@@ -28,5 +28,14 @@ describe('parse-float', () => {
         BENCH_OPTIONS,
       );
     });
+
+    test('an invalid string', async ({ bench }) => {
+      const input = { text: '12abc' };
+      await bench.compare(
+        bench('parseFloatOrUndefined', () => parseFloatOrUndefinedLocal(input.text)),
+        bench('Number.parseFloat', () => Number.parseFloat(input.text)),
+        BENCH_OPTIONS,
+      );
+    });
   });
 });
