@@ -24,9 +24,8 @@ its API.
 
 ## Checks
 
+- `bun run verify` for every change.
 - `git diff --check` for every change.
-- `bun run fmt:check` too for a docs-only change.
-- `bun run verify` for anything else.
 
 ## Notes
 
