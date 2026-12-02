@@ -13,6 +13,7 @@ import { formatValue } from '@mrzli-jslib/inspect';
  * `'min' must not be NaN` or `'max' must not be NaN`, followed by the received
  * value, or `'min' must be less than or equal to 'max'`, followed by both
  * received values.
+ *
  * @example
  * clamp(15, 10, 12); // 12
  * clamp(5, 10, 12); // 10

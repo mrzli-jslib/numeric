@@ -26,6 +26,7 @@ const REQUIREMENTS: Readonly<Record<IntegerFailure, string>> = {
  * outside the safe range. The message is `'input' must be a string`,
  * `'input' must be an integer` or `'input' must parse to a safe integer`,
  * followed by the received value.
+ *
  * @example
  * parseIntegerOrThrow('-12'); // -12
  * parseIntegerOrThrow('5.0'); // throws
@@ -46,6 +47,7 @@ export function parseIntegerOrThrow(input: string): number {
  * @param input The string to parse.
  * @returns The safe integer that `input` holds, or `undefined` when `input` is
  * invalid.
+ *
  * @example
  * parseIntegerOrUndefined('-12'); // -12
  * parseIntegerOrUndefined('5.0'); // undefined

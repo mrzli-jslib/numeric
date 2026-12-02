@@ -12,6 +12,7 @@ import { formatValue } from '@mrzli-jslib/inspect';
  * greater than `max`. The message is `'min' must be a safe integer` or
  * `'max' must be a safe integer`, followed by the received value, or `'min'
  * must be less than or equal to 'max'`, followed by both received values.
+ *
  * @example
  * randomInteger(1, 6); // an integer from 1 to 6, such as 4
  * randomInteger(5, 5); // 5

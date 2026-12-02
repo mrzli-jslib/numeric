@@ -24,6 +24,7 @@ const REQUIREMENTS: Readonly<Record<FloatFailure, string>> = {
  * number, or when the number it holds is too large to be finite. The message
  * is `'input' must be a string`, `'input' must be a decimal number` or
  * `'input' must parse to a finite number`, followed by the received value.
+ *
  * @example
  * parseFloatOrThrow('-12.5'); // -12.5
  * parseFloatOrThrow('12abc'); // throws
@@ -44,6 +45,7 @@ export function parseFloatOrThrow(input: string): number {
  * @param input The string to parse.
  * @returns The number that `input` holds, or `undefined` when `input` is
  * invalid.
+ *
  * @example
  * parseFloatOrUndefined('-12.5'); // -12.5
  * parseFloatOrUndefined('12abc'); // undefined

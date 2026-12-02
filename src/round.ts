@@ -20,6 +20,7 @@ const MAX_PRECISION = 308;
  * integer from -308 to 308. The message is `'value' must be a finite number`
  * or `'precision' must be an integer from -308 to 308`, followed by the
  * received value.
+ *
  * @example
  * round(15.678); // 16
  * round(15.678, 1); // 15.7
